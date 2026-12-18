@@ -8,8 +8,7 @@
 .sheet__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(12, 2, 2, 0.66);
-  backdrop-filter: blur(3px);
+  background: rgba(12, 2, 2, 0.6);
   animation: sheet-fade var(--normal) var(--ease) both;
 }
 
@@ -22,8 +21,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--slip);
+  color: var(--slip-ink);
   box-shadow: var(--shadow-lg);
   max-height: 100dvh;
   outline: none;
@@ -36,8 +35,8 @@
 }
 
 .sheet__footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  border-top: 2px dashed var(--slip-rule);
+  background: var(--slip);
   padding: 0.9rem var(--sheet-pad) calc(0.9rem + env(safe-area-inset-bottom));
 }
 
@@ -48,21 +47,19 @@
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(109, 31, 31, 0.92);
-  color: var(--text);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(6px);
+  background: transparent;
+  color: var(--slip-ink);
+  border: 1.5px solid var(--slip-rule);
   transition: background var(--fast) var(--ease), transform var(--fast) var(--ease);
 }
 
 .sheet__close:hover {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-  transform: rotate(90deg);
+  background: var(--background);
+  color: var(--text);
+  border-color: var(--background);
 }
 
 .sheet__grab {
@@ -95,7 +92,7 @@
     width: 42px;
     height: 4px;
     border-radius: 999px;
-    background: var(--border-strong);
+    background: var(--slip-rule);
     margin: 0.6rem auto 0;
     flex: none;
   }
@@ -114,7 +111,7 @@
 
   .sheet--modal .sheet__panel {
     --sheet-pad: 1.75rem;
-    width: min(860px, 100%);
+    width: min(560px, 100%);
     max-height: min(88dvh, 760px);
     border-radius: var(--radius-lg);
     animation: sheet-pop var(--normal) var(--ease) both;

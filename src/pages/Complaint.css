@@ -1,116 +1,83 @@
 /* ==========================================================================
-   صفحة الشكاوي
-   --------------------------------------------------------------------------
-   حقول الفورم نفسها (.cfield / .cerr / .chint / .calert) متعرّفة في
-   global.css لأن صفحة الطلب بتستخدمها كمان.
+   صفحة الشكاوي — الفورم على ورقة زي صفحة الطلب
+   (حقول الفورم .cfield / .cerr / .chint / .calert في global.css)
    ========================================================================== */
 
-.complaint {
-  padding-bottom: calc(3rem + var(--bar-space));
-}
-
 .complaint__inner {
-  max-width: 680px;
-  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: calc(680px + 2 * var(--gutter));
+  padding-block: 1.8rem 1rem;
 }
-
-/* ------------------------------- الترويسة ------------------------------ */
 
 .complaint__head {
-  margin-bottom: clamp(1.5rem, 4vw, 2rem);
-}
-
-.complaint__kicker {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--primary);
-  margin-bottom: 0.35rem;
+  margin-bottom: 1.4rem;
 }
 
 .complaint__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 6vw, 2.6rem);
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.6rem;
+  font: 700 clamp(2rem, 7vw, 2.7rem)/1.2 var(--font-display);
+  margin-bottom: 0.5rem;
 }
 
 .complaint__sub {
   color: var(--text-soft);
-  font-size: 0.95rem;
   max-width: 52ch;
 }
 
-/* -------------------------------- الفورم ------------------------------- */
-
-.complaint__form {
+.complaint__form,
+.complaint__done {
   display: grid;
   gap: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--slip);
+  color: var(--slip-ink);
   border-radius: var(--radius-lg);
-  padding: clamp(1.1rem, 4vw, 1.75rem);
+  padding: clamp(1.2rem, 4vw, 1.9rem);
   box-shadow: var(--shadow);
 }
 
 .complaint__privacy {
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.82rem;
+  color: var(--slip-soft);
   text-align: center;
 }
 
 /* ------------------------------ بعد الإرسال ---------------------------- */
 
 .complaint__done {
+  justify-items: center;
   text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: clamp(2rem, 7vw, 3.5rem) clamp(1.1rem, 4vw, 2rem);
-  box-shadow: var(--shadow);
+  gap: 0.5rem;
+  padding-block: 2.2rem 1.8rem;
 }
 
 .complaint__done-mark {
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 1.25rem;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 2.1rem;
-  color: var(--herb);
-  background: color-mix(in srgb, var(--herb) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--herb) 38%, transparent);
+  font-size: 1.8rem;
+  background: var(--background);
+  color: var(--accent-soft);
+  margin-bottom: 0.4rem;
 }
 
 .complaint__done-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 5vw, 2.1rem);
-  color: var(--text);
-  margin-bottom: 0.6rem;
-}
-
-.complaint__done-text {
-  color: var(--text-soft);
-  margin-bottom: 0.5rem;
+  font: 700 clamp(1.7rem, 5vw, 2.2rem)/1.2 var(--font-display);
 }
 
 .complaint__ticket {
-  color: var(--accent-soft);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .complaint__done-note {
-  font-size: 0.88rem;
-  color: var(--muted);
-  margin-bottom: 1.75rem;
+  font-size: 0.9rem;
+  color: var(--slip-soft);
+  margin-bottom: 1rem;
 }
 
 .complaint__tel {
-  color: var(--accent-soft);
-  font-weight: 600;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .complaint__done-actions {
@@ -118,6 +85,15 @@
   flex-wrap: wrap;
   gap: 0.7rem;
   justify-content: center;
+}
+
+.complaint__done .btn--ghost {
+  color: var(--slip-ink);
+  box-shadow: inset 0 0 0 1.5px var(--slip-rule);
+}
+
+.complaint__done .btn--ghost:hover {
+  background: rgba(43, 16, 16, 0.06);
 }
 
 @media (max-width: 480px) {

@@ -1,44 +1,41 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import Navbar from './components/Navbar/Navbar'
+import TopBar from './components/TopBar/TopBar'
+import TabBar from './components/TabBar/TabBar'
 import Footer from './components/Footer/Footer'
-import SelectionBar from './components/SelectionBar/SelectionBar'
-import SelectionDrawer from './components/SelectionDrawer/SelectionDrawer'
-import Home from './pages/Home'
 import Menu from './pages/Menu'
 import Checkout from './pages/Checkout'
+import Orders from './pages/Orders'
+import Shop from './pages/Shop'
 import Complaint from './pages/Complaint'
+import { useUI } from './context/UIContext'
 import './App.css'
 
 /**
- * كل ما نغيّر صفحة نرجع لفوق،
- * ولو الرابط فيه #قسم بننزل على القسم ده بدل ما نرجع لفوق.
+ * كل ما نغيّر صفحة نرجع لفوق، ونقفل البون والنوافذ.
+ * لو الرابط فيه #قسم بننزل على القسم ده بدل ما نرجع لفوق.
  */
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  const { closeItem } = useUI()
 
   useEffect(() => {
+    closeItem()
     if (hash) {
-      const target = document.querySelector(hash)
-      if (target) {
-        /* تأخير بسيط عشان الصفحة الجديدة تكون اترسمت */
-        const timer = setTimeout(
-          () => target.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-          60
-        )
-        return () => clearTimeout(timer)
-      }
-      return
+      const timer = setTimeout(
+        () => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        60
+      )
+      return () => clearTimeout(timer)
     }
     window.scrollTo({ top: 0, behavior: 'auto' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, hash])
 
   return null
 }
 
 export default function App() {
-  const [selectionOpen, setSelectionOpen] = useState(false)
-
   return (
     <div className="app">
       <a className="skip-link" href="#main">
@@ -46,25 +43,23 @@ export default function App() {
       </a>
 
       <ScrollManager />
-
-      <Navbar onOpenSelection={() => setSelectionOpen(true)} />
+      <TopBar />
 
       <main id="main">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Menu />} />
           <Route path="/menu" element={<Menu />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/shop" element={<Shop />} />
           <Route path="/complaint" element={<Complaint />} />
-          {/* أي رابط تاني بيرجع للرئيسية */}
-          <Route path="*" element={<Home />} />
+          {/* أي رابط تاني بيرجع للمنيو */}
+          <Route path="*" element={<Menu />} />
         </Routes>
       </main>
 
       <Footer />
-
-      <SelectionBar onOpen={() => setSelectionOpen(true)} />
-
-      <SelectionDrawer open={selectionOpen} onClose={() => setSelectionOpen(false)} />
+      <TabBar />
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { cairoClock, hoursUntilOpen, isOrderingOpen, OPENS_AT } from '../../utils/hours'
+import Icon from '../Icon/Icon'
 import './ClosedNotice.css'
 
 /**
@@ -37,8 +38,8 @@ export default function ClosedNotice({ compact = false }) {
 
   return (
     <div className={`closed ${compact ? 'closed--compact' : ''}`} role="status">
-      <span className="closed__icon" aria-hidden="true">
-        🌙
+      <span className="closed__icon">
+        <Icon name="moon" size={22} />
       </span>
       <div className="closed__text">
         <p className="closed__title">

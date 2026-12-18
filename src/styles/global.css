@@ -1,64 +1,64 @@
 /* ==========================================================================
-   عبد الله بشندي — نظام التصميم
+   عبد الله بشندي — نظام التصميم («البون»)
    --------------------------------------------------------------------------
-   كل الألوان والخطوط والمسافات متعرّفة هنا كمتغيرات.
-   عايز تغيّر هوية الموقع كلها؟ غيّر القيم اللي تحت وبس.
+   المنيو المطبوع + بون الكاشير. الألوان من المنيو المطبوع،
+   والطلب بيتكتب على ورقة بيضا دافية زي بون الكاشير.
+   كل الألوان والخطوط والمسافات هنا — غيّر من هنا وبس.
    ========================================================================== */
 
 :root {
-  /* ---------- الألوان — مأخوذة من المنيو المطبوع ---------- */
-  --background: #4a0909; /* بورجوندي الصفحة */
-  --surface: #5c1414; /* سطح الكروت */
-  --surface-2: #6d1f1f; /* سطح أفتح شوية */
-  --primary: #e8862a; /* كهرماني — لون عناوين الأقسام في المنيو */
+  /* ---------- أرضية المنيو ---------- */
+  --background: #4a0909; /* بورجوندي المنيو المطبوع */
+  --bg-deep: #360606; /* الشرايط اللاصقة والتابات */
+
+  /* ---------- الدهبي والكهرماني ---------- */
+  --primary: #e8862a; /* كهرماني — عناوين الأقسام والكمية */
   --primary-deep: #c96a12;
-  --on-primary: #2e0606; /* النص اللي بيقع فوق الكهرماني */
-  --accent: #d9a94e; /* دهب الزخارف */
-  --accent-soft: #fdbf58; /* دهب فاتح */
-  --brass: #b98a3c; /* نحاسي */
-  --herb: #9ac47c; /* أخضر — التأكيد والنجاح */
-  --charcoal: #1c1414; /* أسود قرص الشعار */
-  --charcoal-2: #2a1c1c;
+  --on-primary: #2b1010;
+  --accent: #d9a94e; /* دهب الزخارف والنقط */
+  --accent-soft: #f2c873; /* دهب فاتح — الأسعار */
+  --herb: #9ac47c; /* أخضر "مفتوح" */
 
+  /* ---------- النص فوق البورجوندي ---------- */
   --text: #f8f0e6;
-  --text-soft: #e2ccbe;
-  --muted: #c39f95;
-  --border: rgba(217, 169, 78, 0.2);
-  --border-strong: rgba(217, 169, 78, 0.42);
+  --text-soft: #e6d2c2;
+  --muted: #cda89a;
+  --border: rgba(217, 169, 78, 0.26);
+  --border-strong: rgba(217, 169, 78, 0.5);
+  --dots: rgba(217, 169, 78, 0.45);
 
-  /* ألوان فوق الخلفيات الغامقة */
-  --on-dark: #f8f0e6;
-  --on-dark-muted: #c39f95;
+  /* ---------- ورقة البون ---------- */
+  --slip: #fbf6ee;
+  --slip-ink: #2b1010;
+  --slip-soft: #7d5a50;
+  --slip-rule: rgba(43, 16, 16, 0.2);
 
   /* ---------- الخطوط ---------- */
-  --font-display: 'Aref Ruqaa', 'Reem Kufi', serif; /* الاسم والعناوين الكبيرة */
-  --font-heading: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif; /* عناوين الأقسام */
-  --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'El Messiri', 'Almarai', serif; /* الاسم وعناوين الأقسام */
+  --font-heading: 'El Messiri', 'Almarai', serif;
+  --font-body: 'Almarai', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* ---------- المقاسات ---------- */
-  --shell: 1180px;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --shell: 1200px;
+  --gutter: clamp(1rem, 4.5vw, 2.5rem);
+  --top-h: 60px;
+  --tab-h: 66px;
+  --peek-h: 64px;
 
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 22px;
+  --radius: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
   /* ---------- الظلال ---------- */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.22);
-  --shadow: 0 2px 4px rgba(0, 0, 0, 0.32), 0 10px 26px rgba(0, 0, 0, 0.34);
-  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.4), 0 26px 60px rgba(0, 0, 0, 0.5);
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.28), 0 14px 34px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.38), 0 26px 60px rgba(0, 0, 0, 0.45);
 
   /* ---------- الحركة ---------- */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --fast: 160ms;
-  --normal: 280ms;
+  --normal: 300ms;
 
-  /* ارتفاع شريط الزخرفة الذهبية */
-  --orn-h: 42px;
-
-  /* ارتفاع الشريط السفلي على الموبايل — بنستخدمه عشان المحتوى ميتغطاش */
-  --bar-space: 0px;
+  color-scheme: dark;
 }
 
 /* ==========================================================================
@@ -78,7 +78,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 130px; /* عشان الشريط اللاصق ميغطيش عناوين الأقسام */
+  scroll-padding-top: calc(var(--top-h) + 64px);
 }
 
 body {
@@ -90,26 +90,19 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* حبيبات طباعة خفيفة فوق النقشة — بتكسر نعومة الشاشة */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.28;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+::selection {
+  background: var(--accent);
+  color: var(--slip-ink);
 }
 
 #root {
   position: relative;
-  z-index: 1;
 }
 
 img,
@@ -150,15 +143,19 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
-  letter-spacing: 0;
+  text-wrap: balance;
 }
 
-/* الأرقام اللاتينية جوه نص عربي بتفضل من الشمال للشمال */
+/* الأرقام جوه نص عربي بتفضل مقروءة وعرضها ثابت */
 .num {
-  font-feature-settings: 'tnum' 1;
   font-variant-numeric: tabular-nums;
+}
+
+/* شريط التمرير بألوان المنيو */
+html {
+  scrollbar-color: var(--border-strong) var(--bg-deep);
 }
 
 /* ==========================================================================
@@ -166,9 +163,9 @@ h4 {
    ========================================================================== */
 
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .sr-only {
@@ -188,8 +185,9 @@ h4 {
   inset-inline-start: 50%;
   transform: translate(50%, -200%);
   z-index: 200;
-  background: var(--charcoal);
-  color: var(--on-dark);
+  background: var(--slip);
+  color: var(--slip-ink);
+  font-weight: 700;
   padding: 0.7rem 1.4rem;
   border-radius: 0 0 var(--radius) var(--radius);
   transition: transform var(--fast) var(--ease);
@@ -219,200 +217,99 @@ h4 {
 
 .shell {
   width: 100%;
-  max-width: var(--shell);
+  max-width: calc(var(--shell) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-.section {
-  padding-block: clamp(3rem, 8vw, 5.5rem);
-}
-
-/* ---------- عنوان قسم بالنمط المطبوع: رقم + خط + عنوان ---------- */
-
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
-}
-
-.section-head__main {
-  display: flex;
-  align-items: baseline;
-  gap: 0.85rem;
-}
-
-.section-head__index {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--primary);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  padding: 0.15rem 0.6rem;
-  background: var(--surface);
-  white-space: nowrap;
-}
-
-.section-head__title {
-  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
-  color: var(--primary); /* كهرماني — نفس لون عناوين الأقسام في المنيو */
-}
-
-.section-head__note {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-top: 0.15rem;
-}
-
-/* ---------- خط زخرفي مزدوج ---------- */
-
-.rule {
-  height: 3px;
-  border-top: 1px solid var(--border-strong);
-  border-bottom: 1px solid var(--border-strong);
-  width: 100%;
 }
 
 /* ---------- الأزرار ---------- */
 
 .btn {
-  --btn-bg: var(--primary);
-  --btn-fg: var(--on-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.65rem 1.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.2);
   transition: transform var(--fast) var(--ease), background var(--fast) var(--ease),
     box-shadow var(--fast) var(--ease);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn:hover {
-  background: var(--primary-deep);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+  background: #f0973f;
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(0);
+  transform: translateY(1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* زرار غامق — بيتحط على ورقة البون */
+.btn--ink {
+  background: var(--background);
+  color: var(--text);
+  box-shadow: 0 8px 18px rgba(74, 9, 9, 0.25);
+}
+
+.btn--ink:hover {
+  background: #5e0d0d;
 }
 
 .btn--ghost {
-  --btn-bg: transparent;
-  --btn-fg: var(--text);
-  border: 1px solid var(--border-strong);
-  box-shadow: none;
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
 }
 
 .btn--ghost:hover {
-  background: var(--surface);
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.btn--dark {
-  --btn-bg: var(--charcoal);
-  --btn-fg: var(--on-dark);
-}
-
-.btn--dark:hover {
-  background: var(--charcoal-2);
+  background: rgba(217, 169, 78, 0.1);
 }
 
 .btn--block {
   width: 100%;
 }
 
-/* ---------- بادچ / ختم ---------- */
+/* ---------- ورقة البون ---------- */
 
-.stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-pill);
-  background: rgba(217, 169, 78, 0.14);
-  color: var(--accent-soft);
-  border: 1px solid rgba(217, 169, 78, 0.4);
+.paper {
+  background: var(--slip);
+  color: var(--slip-ink);
 }
 
-.stamp--muted {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--muted);
-  border-color: var(--border-strong);
-}
-
-/* ---------- تنبيه الأسعار التجريبية ---------- */
-
-.demo-note {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.82rem;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-  padding: 0.6rem 0.9rem;
-}
-
-.demo-note__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex: none;
-}
-
-/* ---------- شبكة الكروت ---------- */
-
-.card-grid {
-  display: grid;
-  gap: clamp(0.85rem, 2.5vw, 1.4rem);
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-}
-
-@media (max-width: 560px) {
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
+/* حافة الورقة المقطوعة — تتحط تحت أي ورقة */
+.torn {
+  height: 12px;
+  background: var(--slip);
+  -webkit-mask: radial-gradient(circle at 8px 0, transparent 7px, #000 7.5px) 0 0 / 16px 12px
+    repeat-x;
+  mask: radial-gradient(circle at 8px 0, transparent 7px, #000 7.5px) 0 0 / 16px 12px repeat-x;
 }
 
 /* ---------- حالات فاضية ---------- */
 
 .empty-state {
   text-align: center;
-  padding: clamp(2.5rem, 8vw, 4.5rem) 1.5rem;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-}
-
-.empty-state__emoji {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  padding: clamp(2.5rem, 8vw, 4rem) 1.5rem;
 }
 
 .empty-state__title {
+  text-wrap: balance;
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   margin-bottom: 0.35rem;
 }
 
@@ -421,39 +318,19 @@ h4 {
   margin-bottom: 1.25rem;
 }
 
-/* ---------- ظهور تدريجي بسيط ---------- */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.rise {
-  animation: rise var(--normal) var(--ease) both;
-}
-
 /* منع التمرير لما تكون فيه نافذة مفتوحة */
 body.is-locked {
   overflow: hidden;
 }
 
-
 /* ==========================================================================
-   حقول الفورم — مشتركة بين صفحة الطلب وصفحة الشكاوي
+   حقول الفورم — صفحة الطلب وصفحة الشكاوي (فوق ورقة البون)
    ========================================================================== */
-
-/* ------------------------------- الحقول ------------------------------- */
 
 .cfield {
   display: grid;
   gap: 0.35rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
 }
 
 .cfield:last-child {
@@ -461,99 +338,88 @@ body.is-locked {
 }
 
 .cfield label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .cfield__optional {
   font-weight: 400;
-  font-size: 0.78rem;
-  color: var(--muted);
+  font-size: 0.8rem;
+  opacity: 0.7;
   margin-inline-start: 0.3rem;
 }
 
 .cfield input,
 .cfield textarea {
   width: 100%;
-  padding: 0.7rem 0.85rem;
+  min-height: 50px;
+  padding: 0.7rem 0.9rem;
   border-radius: var(--radius);
-  border: 1px solid var(--border-strong);
-  background: var(--background);
-  color: var(--text);
+  border: 1.5px solid var(--slip-rule);
+  background: #fff;
+  color: var(--slip-ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.cfield input::placeholder,
+.cfield textarea::placeholder {
+  color: #a58a80;
 }
 
 .cfield textarea {
   resize: vertical;
-  min-height: 62px;
+  min-height: 64px;
   line-height: 1.7;
 }
 
 .cfield input:focus,
 .cfield textarea:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+  border-color: var(--primary-deep);
+  box-shadow: 0 0 0 3px rgba(232, 134, 42, 0.2);
 }
 
 .cfield input[aria-invalid='true'],
 .cfield textarea[aria-invalid='true'] {
-  border-color: #ff8f7c;
+  border-color: #b3261e;
 }
 
 .cerr {
-  font-size: 0.82rem;
-  color: #ff8f7c;
-  font-weight: 500;
+  font-size: 0.85rem;
+  color: #b3261e;
+  font-weight: 700;
 }
 
 .chint {
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.82rem;
+  color: var(--slip-soft);
 }
-
-/* ------------------------------ التنبيهات ----------------------------- */
 
 .calert {
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius);
-  border: 1px solid rgba(255, 143, 124, 0.45);
-  background: rgba(255, 143, 124, 0.1);
+  border: 1.5px solid rgba(179, 38, 30, 0.35);
+  background: #fdeeea;
+  color: var(--slip-ink);
 }
 
 .calert__title {
-  font-weight: 700;
-  color: #ff8f7c;
+  font-weight: 800;
+  color: #b3261e;
   margin-bottom: 0.2rem;
 }
 
 .calert__text {
-  font-size: 0.9rem;
-  color: var(--text-soft);
+  font-size: 0.92rem;
 }
 
-/* ---------- شريط الزخرفة الذهبية (زخرفة رأس المنيو) ---------- */
-
-.ornament {
-  height: var(--orn-h);
-  background: url('../assets/ornament-arch.svg') repeat-x center top / auto 100%;
-  opacity: 0.85;
-  flex: none;
-  pointer-events: none;
-}
-
-/* مقلوبة — للاستخدام في أسفل القسم */
-.ornament--up {
-  transform: scaleY(-1);
-}
-
-@media (max-width: 560px) {
-  :root {
-    --orn-h: 28px;
-  }
+.calert__list {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  list-style: disc;
+  padding-inline-start: 1.2rem;
 }
 
 /* ---------- علامة المحل (الشعار الرسمي) ---------- */

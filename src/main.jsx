@@ -4,7 +4,16 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { MenuProvider } from './context/MenuContext'
 import { SelectionProvider } from './context/SelectionContext'
-import { FavoritesProvider } from './context/FavoritesContext'
+import { UIProvider } from './context/UIContext'
+/* الخطوط جوه الموقع نفسه (مش من جوجل) — عشان الأبلكيشن يشتغل من غير نت */
+import '@fontsource/el-messiri/arabic-700.css'
+import '@fontsource/el-messiri/latin-700.css'
+import '@fontsource/almarai/arabic-400.css'
+import '@fontsource/almarai/arabic-700.css'
+import '@fontsource/almarai/arabic-800.css'
+import '@fontsource/almarai/latin-400.css'
+import '@fontsource/almarai/latin-700.css'
+import '@fontsource/almarai/latin-800.css'
 import './styles/global.css'
 
 createRoot(document.getElementById('root')).render(
@@ -12,9 +21,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <MenuProvider>
         <SelectionProvider>
-          <FavoritesProvider>
-          <App />
-          </FavoritesProvider>
+          <UIProvider>
+            <App />
+          </UIProvider>
         </SelectionProvider>
       </MenuProvider>
     </BrowserRouter>

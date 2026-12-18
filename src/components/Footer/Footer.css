@@ -1,90 +1,61 @@
 .footer {
-  background: var(--charcoal-2);
-  color: var(--on-dark);
-  padding-block: 0 1rem;
-  margin-block-start: auto;
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-deep);
 }
 
 .footer__inner {
   display: grid;
-  gap: 1.75rem;
-  padding-block: clamp(2rem, 5vw, 3rem) 1.75rem;
-  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  padding-block: 1.8rem 2rem;
+  color: var(--text-soft);
+  font-size: 0.92rem;
 }
 
-.footer__brand {
+.footer__facts {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer__facts li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.footer__facts .icon {
+  color: var(--accent);
+}
+
+.footer__facts a:hover {
   color: var(--accent-soft);
-}
-
-.footer__name {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 700;
-  color: var(--on-dark);
-  margin-top: 0.5rem;
-}
-
-.footer__tagline {
-  font-size: 0.9rem;
-  color: var(--on-dark-muted);
 }
 
 .footer__links {
   display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  font-family: var(--font-heading);
-  font-size: 0.98rem;
-}
-
-.footer__links a {
-  color: var(--on-dark-muted);
-  transition: color var(--fast) var(--ease), padding-inline-start var(--fast) var(--ease);
+  gap: 1.3rem;
+  flex-wrap: wrap;
+  font-weight: 700;
+  color: var(--accent-soft);
 }
 
 .footer__links a:hover {
-  color: var(--accent-soft);
-  padding-inline-start: 0.3rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
-.footer__place {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  line-height: 1.9;
-  color: var(--on-dark);
+.footer__copy {
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
-.footer__place span {
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  color: var(--on-dark-muted);
-}
-
-.footer__bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding-top: 1rem;
-  font-size: 0.78rem;
-  color: var(--on-dark-muted);
-}
-
-.footer__note {
-  opacity: 0.85;
-}
-
-@media (min-width: 720px) {
+@media (min-width: 960px) {
   .footer__inner {
-    grid-template-columns: 1.3fr 0.7fr 1fr;
+    grid-template-columns: 1fr auto;
     align-items: start;
   }
-}
 
-/* مساحة تحت عشان الشريط العايم (اختياراتك) ميغطيش الفوتر على الموبايل */
-@media (max-width: 899px) {
-  .footer {
-    padding-bottom: 5.5rem;
+  .footer__copy {
+    grid-column: 1 / -1;
   }
 }

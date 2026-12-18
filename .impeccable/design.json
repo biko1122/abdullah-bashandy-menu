@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T21:19:00.793Z",
+  "title": "Design System: عبد الله بشندي",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Menu Burgundy",
+        "canonical": "#4a0909",
+        "tonalRamp": [
+          "#1f0303",
+          "#360606",
+          "#4a0909",
+          "#6d1f1f",
+          "#8f3a36",
+          "#b46660",
+          "#d79c96",
+          "#f3d9d6"
+        ]
+      },
+      "bg-deep": {
+        "role": "neutral",
+        "displayName": "Deep Burgundy",
+        "canonical": "#360606",
+        "tonalRamp": [
+          "#140202",
+          "#250404",
+          "#360606",
+          "#4a0909",
+          "#6d1f1f",
+          "#9a4a46",
+          "#cc8f8a",
+          "#f0d6d3"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Menu Amber",
+        "canonical": "#e8862a",
+        "tonalRamp": [
+          "#3d1f05",
+          "#6b380b",
+          "#9a5210",
+          "#c96a12",
+          "#e8862a",
+          "#f0a560",
+          "#f6c99b",
+          "#fcebd9"
+        ]
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Burnt Amber",
+        "canonical": "#c96a12"
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "Slip Ink on Amber",
+        "canonical": "#2b1010"
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Antique Gold",
+        "canonical": "#d9a94e",
+        "tonalRamp": [
+          "#3a2a0c",
+          "#634818",
+          "#8e6926",
+          "#b88a37",
+          "#d9a94e",
+          "#f2c873",
+          "#f7dca5",
+          "#fcf1d9"
+        ]
+      },
+      "accent-soft": {
+        "role": "secondary",
+        "displayName": "Pale Gold",
+        "canonical": "#f2c873"
+      },
+      "herb": {
+        "role": "tertiary",
+        "displayName": "Herb Green",
+        "canonical": "#9ac47c",
+        "tonalRamp": [
+          "#1f2d14",
+          "#344d23",
+          "#4c6e35",
+          "#679149",
+          "#9ac47c",
+          "#b6d6a0",
+          "#d3e7c5",
+          "#eef6e8"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#f8f0e6"
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Soft Cream",
+        "canonical": "#e6d2c2"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Dusty Rose",
+        "canonical": "#cda89a"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Gold Hairline",
+        "canonical": "rgba(217, 169, 78, 0.26)"
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Gold Rule",
+        "canonical": "rgba(217, 169, 78, 0.5)"
+      },
+      "dots": {
+        "role": "neutral",
+        "displayName": "Gold Leader Dots",
+        "canonical": "rgba(217, 169, 78, 0.45)"
+      },
+      "slip": {
+        "role": "neutral",
+        "displayName": "Slip Paper",
+        "canonical": "#fbf6ee",
+        "tonalRamp": [
+          "#2b1010",
+          "#5a3f37",
+          "#7d5a50",
+          "#a58a80",
+          "#cdbcad",
+          "#e8dccb",
+          "#f3eadc",
+          "#fbf6ee"
+        ]
+      },
+      "slip-ink": {
+        "role": "neutral",
+        "displayName": "Slip Ink",
+        "canonical": "#2b1010"
+      },
+      "slip-soft": {
+        "role": "neutral",
+        "displayName": "Slip Pencil",
+        "canonical": "#7d5a50"
+      },
+      "slip-rule": {
+        "role": "neutral",
+        "displayName": "Slip Rule",
+        "canonical": "rgba(43, 16, 16, 0.2)"
+      },
+      "slip-error": {
+        "role": "neutral",
+        "displayName": "Slip Error",
+        "canonical": "#b3261e"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The shop name on the menu page only."
+      },
+      "headline": {
+        "displayName": "Section Title",
+        "purpose": "Amber menu section titles, followed by a gold hairline."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Slip heading and grand total, checkout box titles, top-bar name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy on burgundy and paper."
+      },
+      "menu-line": {
+        "displayName": "Menu Line",
+        "purpose": "Item names in menu lines and the slip."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Prices and totals, tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabs, section strip, form labels, status."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 4px 10px rgba(0, 0, 0, 0.28), 0 14px 34px rgba(0, 0, 0, 0.32)",
+        "purpose": "Checkout paper boxes."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 10px 24px rgba(0, 0, 0, 0.38), 0 26px 60px rgba(0, 0, 0, 0.45)",
+        "purpose": "Sheets: item modal and drawers."
+      },
+      {
+        "name": "slip-drop",
+        "value": "drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45))",
+        "purpose": "Desktop slip as a filter so the torn edge casts."
+      },
+      {
+        "name": "slip-peek",
+        "value": "0 -10px 30px rgba(0, 0, 0, 0.42)",
+        "purpose": "Mobile slip peek bar above the tab bar."
+      },
+      {
+        "name": "button",
+        "value": "0 6px 16px rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.2)",
+        "purpose": "Primary buttons at rest."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions and entrances."
+      },
+      {
+        "name": "fast",
+        "value": "160ms",
+        "purpose": "Hover, press and color state changes."
+      },
+      {
+        "name": "normal",
+        "value": "300ms",
+        "purpose": "Sheets and backdrops."
+      },
+      {
+        "name": "slip-expand",
+        "value": "max-height 0.45s var(--ease)",
+        "purpose": "Mobile slip opening from the peek bar."
+      },
+      {
+        "name": "mline-bump",
+        "value": "0.6s amber background flash at 25%",
+        "purpose": "Menu line feedback when an item is added; skipped under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sheet-modal",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on burgundy: amber fill, 52px tall.",
+      "html": "<button class=\"ds-btn\">كمّل الطلب</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.6rem 1.5rem; border: 0; border-radius: var(--radius, 12px); background: var(--primary, #e8862a); color: var(--on-primary, #2b1010); font-family: var(--font-body, 'Almarai', sans-serif); font-size: 1.02rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.28), 0 14px 30px rgba(0,0,0,0.2); transition: transform 160ms cubic-bezier(0.16,1,0.3,1), background 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { background: #f0973f; transform: translateY(-1px); } .ds-btn:active { transform: translateY(1px); box-shadow: 0 3px 8px rgba(0,0,0,0.28); } .ds-btn:focus-visible { outline: 2px solid var(--accent-soft, #f2c873); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Send action on slip paper: burgundy fill, cream text.",
+      "html": "<div style=\"background:#fbf6ee;padding:16px\"><button class=\"ds-btn-ink\">ابعت الطلب</button></div>",
+      "css": ".ds-btn-ink { min-height: 52px; width: 100%; padding: 0.6rem 1.5rem; border: 0; border-radius: var(--radius, 12px); background: var(--background, #4a0909); color: var(--text, #f8f0e6); font-family: var(--font-body, 'Almarai', sans-serif); font-size: 1.02rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 18px rgba(74,9,9,0.25); transition: background 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ink:hover { background: #5e0d0d; } .ds-btn-ink:focus-visible { outline: 2px solid var(--primary-deep, #c96a12); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on burgundy: gold inset ring.",
+      "html": "<div style=\"background:#4a0909;padding:16px\"><button class=\"ds-btn-ghost\">طلباتي</button></div>",
+      "css": ".ds-btn-ghost { min-height: 52px; padding: 0.6rem 1.5rem; border: 0; border-radius: var(--radius, 12px); background: transparent; color: var(--text, #f8f0e6); font-family: var(--font-body, 'Almarai', sans-serif); font-weight: 700; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--border-strong, rgba(217,169,78,0.5)); transition: background 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { background: rgba(217,169,78,0.1); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--accent-soft, #f2c873); outline-offset: 3px; }"
+    },
+    {
+      "name": "Menu Line",
+      "kind": "custom",
+      "refersTo": "line-add",
+      "description": "Signature: one wrapping label button. Each word of the name is a baseline-aligned inline item, then a tail (min 4.6rem) holding the dotted gold leader and gold price. The tail finishes the name's last line or drops to its own line as a unit. A round add button becomes an amber quantity disc.",
+      "html": "<div dir=\"rtl\" style=\"background:#4a0909;padding:12px 16px;max-width:360px\"><div class=\"ds-mline\"><button class=\"ds-mline__label\"><span class=\"ds-mline__word\">فول</span><span class=\"ds-mline__word\">بالزيت</span><span class=\"ds-mline__word\">الحار</span><span class=\"ds-mline__tail\"><span class=\"ds-mline__dots\"></span><span class=\"ds-mline__price\">18<small>ج</small></span></span><span class=\"ds-mline__desc\">رغيف بلدي</span></button><button class=\"ds-mline__add\" aria-label=\"ضيف\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div><div class=\"ds-mline\"><button class=\"ds-mline__label\"><span class=\"ds-mline__word\">ساندوتش</span><span class=\"ds-mline__word\">طعمية</span><span class=\"ds-mline__word\">محشية</span><span class=\"ds-mline__word\">بالبيض</span><span class=\"ds-mline__word\">والبطاطس</span><span class=\"ds-mline__tail\"><span class=\"ds-mline__dots\"></span><span class=\"ds-mline__price\">24<small>ج</small></span></span></button><button class=\"ds-mline__qty\">2</button></div></div>",
+      "css": ".ds-mline { display: flex; align-items: center; gap: 0.6rem; min-height: 58px; padding: 0.35rem 0.4rem; border-radius: 10px; font-family: var(--font-body, 'Almarai', sans-serif); transition: background 160ms cubic-bezier(0.16,1,0.3,1); } .ds-mline:hover { background: rgba(217,169,78,0.06); } .ds-mline__label { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.28em; background: none; border: 0; padding: 0; cursor: pointer; text-align: start; font: inherit; font-weight: 700; font-size: 1.04rem; line-height: 1.45; color: var(--text, #f8f0e6); } .ds-mline__word { transition: color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-mline__label:hover .ds-mline__word { color: var(--accent-soft, #f2c873); } .ds-mline__label:focus-visible { outline: 2px solid var(--accent-soft, #f2c873); outline-offset: 3px; border-radius: 6px; } .ds-mline__tail { flex: 1 0 4.6rem; display: flex; align-items: baseline; } .ds-mline__dots { flex: 1 0 1.2rem; align-self: baseline; height: 0; margin-inline: 0.2em; border-bottom: 2px dotted var(--dots, rgba(217,169,78,0.45)); transform: translateY(-0.28em); } .ds-mline__price { flex: none; font-weight: 800; font-size: 1.14rem; color: var(--accent-soft, #f2c873); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-mline__price small { font-weight: 400; font-size: 0.75rem; color: var(--muted, #cda89a); margin-inline-start: 0.2rem; } .ds-mline__desc { flex-basis: 100%; font-weight: 400; font-size: 0.84rem; color: var(--muted, #cda89a); } .ds-mline__add, .ds-mline__qty { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: inherit; transition: background 160ms cubic-bezier(0.16,1,0.3,1), color 160ms, transform 160ms; } .ds-mline__add { background: none; border: 1.5px solid var(--accent, #d9a94e); color: var(--accent-soft, #f2c873); } .ds-mline__add:hover { background: var(--accent, #d9a94e); color: var(--slip-ink, #2b1010); } .ds-mline__qty { border: 0; background: var(--primary, #e8862a); color: var(--on-primary, #2b1010); font-weight: 800; font-size: 1.05rem; } .ds-mline__add:active, .ds-mline__qty:active { transform: scale(0.92); } .ds-mline__add:focus-visible, .ds-mline__qty:focus-visible { outline: 2px solid var(--accent-soft, #f2c873); outline-offset: 3px; }"
+    },
+    {
+      "name": "Slip",
+      "kind": "card",
+      "refersTo": "slip",
+      "description": "Signature: the order as a warm-white cashier slip with dashed rules and a torn scalloped edge.",
+      "html": "<div dir=\"rtl\" style=\"background:#4a0909;padding:24px\"><div class=\"ds-slip\"><div class=\"ds-slip__head\"><b>طلبك</b><span>3 أصناف</span></div><ul class=\"ds-slip__lines\"><li><span>2 ×</span><span>طعمية محشية</span><span>24</span></li><li><span>1 ×</span><span>فول بالزيت الحار</span><span>18</span></li></ul><div class=\"ds-slip__grand\"><span>الإجمالي</span><span>42 ج</span></div></div><div class=\"ds-torn\"></div></div>",
+      "css": ".ds-slip { background: var(--slip, #fbf6ee); color: var(--slip-ink, #2b1010); border-radius: 4px 4px 0 0; padding: 0.8rem 1.15rem 1.2rem; font-family: var(--font-body, 'Almarai', sans-serif); } .ds-slip__head { display: flex; align-items: baseline; gap: 0.6rem; padding-bottom: 0.7rem; border-bottom: 2px dashed var(--slip-rule, rgba(43,16,16,0.2)); } .ds-slip__head b { font: 700 1.2rem/1 var(--font-display, 'El Messiri', serif); } .ds-slip__head span { color: var(--slip-soft, #7d5a50); font-size: 0.9rem; } .ds-slip__lines { list-style: none; margin: 0; padding: 0.5rem 0; } .ds-slip__lines li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.65rem; padding-block: 0.45rem; font-size: 0.95rem; font-weight: 700; } .ds-slip__lines li span:last-child { font-weight: 800; font-variant-numeric: tabular-nums; } .ds-slip__grand { display: flex; justify-content: space-between; padding-top: 0.7rem; border-top: 2px dashed var(--slip-rule, rgba(43,16,16,0.2)); font: 700 1.35rem/1.35 var(--font-display, 'El Messiri', serif); } .ds-torn { height: 12px; background: var(--slip, #fbf6ee); -webkit-mask: radial-gradient(circle at 8px 0, transparent 7px, #000 7.5px) 0 0 / 16px 12px repeat-x; mask: radial-gradient(circle at 8px 0, transparent 7px, #000 7.5px) 0 0 / 16px 12px repeat-x; }"
+    },
+    {
+      "name": "Slip Field",
+      "kind": "input",
+      "refersTo": "input-slip",
+      "description": "Form field on paper (checkout, complaint).",
+      "html": "<div dir=\"rtl\" style=\"background:#fbf6ee;padding:16px\"><label class=\"ds-field\"><span>رقم التليفون</span><input placeholder=\"01xxxxxxxxx\"></label></div>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; font-family: var(--font-body, 'Almarai', sans-serif); color: var(--slip-ink, #2b1010); } .ds-field span { font-size: 0.92rem; font-weight: 700; } .ds-field input { min-height: 50px; padding: 0.7rem 0.9rem; border-radius: var(--radius, 12px); border: 1.5px solid var(--slip-rule, rgba(43,16,16,0.2)); background: #fff; color: var(--slip-ink, #2b1010); font: inherit; font-size: 1rem; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 160ms; } .ds-field input::placeholder { color: #a58a80; } .ds-field input:focus { outline: none; border-color: var(--primary-deep, #c96a12); box-shadow: 0 0 0 3px rgba(232,134,42,0.2); }"
+    },
+    {
+      "name": "Section Strip",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Sticky deep-burgundy row of section links with an amber underline on the active one.",
+      "html": "<nav dir=\"rtl\" class=\"ds-strip\"><button aria-current=\"true\">الفول</button><button>الطعمية</button><button>السندوتشات</button><button>المشويات</button></nav>",
+      "css": ".ds-strip { display: flex; gap: 1.35rem; height: 52px; padding-inline: 1rem; background: var(--bg-deep, #360606); border-bottom: 1px solid var(--border, rgba(217,169,78,0.26)); font-family: var(--font-body, 'Almarai', sans-serif); } .ds-strip button { background: none; border: 0; border-bottom: 3px solid transparent; padding-top: 3px; font: inherit; font-weight: 700; font-size: 0.93rem; color: var(--muted, #cda89a); cursor: pointer; transition: color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms; } .ds-strip button:hover { color: var(--text, #f8f0e6); } .ds-strip button[aria-current] { color: var(--accent-soft, #f2c873); border-color: var(--primary, #e8862a); } .ds-strip button:focus-visible { outline: 2px solid var(--accent-soft, #f2c873); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tabbar",
+      "description": "Mobile bottom bar: four tabs, active in cream with an amber icon, amber count badge.",
+      "html": "<nav dir=\"rtl\" class=\"ds-tabs\"><a class=\"active\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>المنيو</a><a><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/></svg>البون<span class=\"ds-tabs__badge\">3</span></a><a><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/></svg>طلباتي</a><a><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 10l8-6 8 6v10H4z\"/></svg>المحل</a></nav>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(4, 1fr); height: 66px; background: var(--bg-deep, #360606); border-top: 1px solid var(--border, rgba(217,169,78,0.26)); font-family: var(--font-body, 'Almarai', sans-serif); } .ds-tabs a { position: relative; display: grid; place-items: center; align-content: center; gap: 0.15rem; font-size: 0.76rem; font-weight: 700; color: var(--muted, #cda89a); cursor: pointer; transition: color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-tabs a:hover { color: var(--text, #f8f0e6); } .ds-tabs a.active { color: var(--text, #f8f0e6); } .ds-tabs a.active svg { color: var(--primary, #e8862a); } .ds-tabs__badge { position: absolute; top: 7px; inset-inline-start: calc(50% + 6px); min-width: 20px; height: 20px; padding-inline: 5px; border-radius: 10px; background: var(--primary, #e8862a); color: var(--on-primary, #2b1010); font-size: 0.72rem; font-weight: 800; display: grid; place-items: center; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "البون — المنيو المطبوع وبون الكاشير",
+    "overview": "الموقع هو المنيو المطبوع بتاع المحل، بس بيتطلب منه. الأرضية بورجوندي المنيو بنقشة السيغايها (المراوح) نفسها، والأصناف سطور مكتوبة بخط Almarai كريمي، بنقط دهبي بتجري لحد السعر الدهبي، وعناوين الأقسام بخط El Messiri كهرماني. الطلب نفسه بيتكتب على ورقة بيضا دافية زي بون الكاشير: حبر غامق، خطوط متقطعة، وحافة مقطوعة.\n\nThe home page is the menu: no marketing landing, no hero photo, no product-card grid, no item photography. Density is that of a printed menu: many lines, scanned fast, price always on the same line as the name. Two materials only: the burgundy menu ground and the cream slip paper. Anything the customer is writing or reviewing (search, slip, checkout, item options, complaint) sits on paper; anything they are browsing sits on burgundy.",
+    "keyCharacteristics": [
+      "Burgundy ground (`background`) with the seigaiha pattern tiled behind everything.",
+      "Menu lines with a dotted gold leader between name and price; no cards.",
+      "Gold-ringed round add button that becomes a solid amber quantity disc.",
+      "Warm-white slip paper with 2px dashed rules and a scalloped torn edge.",
+      "El Messiri for the name and section titles only; Almarai for everything else.",
+      "Arabic RTL, mobile-first, app-like: sticky top bar, sticky section strip, fixed tab bar and slip peek."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Hairline Rule",
+        "body": "On burgundy, every line, border and divider is gold at alpha (`border`, `border-strong`, `dots`), never grey and never opaque.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "Text colors belong to their ground: `text`/`muted` on burgundy, `slip-ink`/`slip-soft` on paper. Never put burgundy-world text on the slip or the reverse.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "El Messiri appears only on the shop name, section titles, sheet/box titles and the slip total. Item names, prices, buttons and labels are always Almarai.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Price Rule",
+        "body": "Every number that a customer compares or adds up uses tabular numerals (`.num`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Floats Rule",
+        "body": "Only paper and primary buttons cast shadows. Menu lines, chrome bars and section titles are flat on the ground.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the order (search, slip, checkout, item options, forms) on `slip` paper with `slip-ink` text, and browsing on the burgundy ground.",
+      "**Do** draw every rule on burgundy in gold alpha (`border`, `border-strong`, `dots`) and every rule on paper as a 2px dashed `slip-rule`.",
+      "**Do** connect name and price with the dotted leader on any priced list.",
+      "**Do** keep touch targets at 44px or more and primary actions at 52px.",
+      "**Do** run motion on `--ease` (`cubic-bezier(0.16, 1, 0.3, 1)`) with `--fast` 160ms for state changes and `--normal` 300ms for sheets; respect reduced motion."
+    ],
+    "donts": [
+      "**Don't** put item photos, hero photography or product cards in front of the menu; the menu lines are the content.",
+      "**Don't** use El Messiri for item names, prices, buttons or labels.",
+      "**Don't** use grey borders or colored glow shadows on burgundy.",
+      "**Don't** load fonts from a CDN; they are self-hosted so the app works offline."
+    ]
+  }
+}

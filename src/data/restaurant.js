@@ -42,12 +42,6 @@ export const restaurant = {
       note: null,
       isPlaceholder: false,
     },
-    whatsapp: {
-      value: '01123590986',
-      href: 'https://wa.me/201123590986',
-      note: 'واتساب فقط',
-      isPlaceholder: false,
-    },
     facebook: {
       /* الاسم زي ما هو مكتوب على المنيو — لو عندك لينك الصفحة حطه في href. */
       value: 'مطعم عبدالله بشندي',
@@ -63,8 +57,8 @@ export const restaurant = {
     },
   },
 
-  /* --- المواعيد --- ⚠️ لسه مؤقتة، عدّلها بمواعيد المحل الحقيقية */
-  hours: { text: 'يوميًا من ٦ الصبح لآخر الليل', isPlaceholder: true },
+  /* --- المواعيد --- (الطلب أونلاين — نفس src/utils/hours.js) */
+  hours: { text: 'كل يوم من 6 الصبح لحد 1 بالليل', isPlaceholder: false },
 
   /* --- تفاصيل صغيرة بتظهر في الهيرو والفوتر --- */
   microCopy: {

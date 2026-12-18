@@ -9,6 +9,7 @@
  */
 
 import { getCategory } from '../data/categories'
+import { displayName } from './words'
 
 /** تبسيط النص العربي: تشكيل، همزات، تاء مربوطة، ألف مقصورة. */
 export const normalizeArabic = (text) =>
@@ -24,15 +25,40 @@ export const normalizeArabic = (text) =>
 /** النص اللي بندوّر جوّاه لكل صنف. */
 const haystackFor = (item) =>
   normalizeArabic(
-    [item.name, item.description, getCategory(item.category)?.name, ...(item.tags || [])].join(' ')
+    [item.name, displayName(item.name), item.description, getCategory(item.category)?.name, ...(item.tags || [])].join(' ')
   )
 
 /**
- * يرجّع الأصناف اللي فيها كلمة البحث.
+ * كلمات بتتقال بأكتر من شكل — زي اللي البوت كان بيفهمه.
+ * المفتاح والقيمة متبسّطين بـ normalizeArabic.
+ */
+const SYNONYMS = [
+  ['طعميه', 'فلافل'],
+  ['بطاطا', 'بطاطس'],
+  ['سندوتش', 'ساندوتش'],
+]
+
+const variantsOf = (term) => {
+  const variants = new Set([term])
+  for (const group of SYNONYMS) {
+    for (const word of group) {
+      if (!term.includes(word)) continue
+      for (const other of group) variants.add(term.replace(word, other))
+    }
+  }
+  return [...variants]
+}
+
+/**
+ * يرجّع الأصناف اللي فيها كلمة البحث (أو مرادفها: طعمية = فلافل).
  * لو البحث فاضي بيرجّع المنيو كله زي ما هو.
  */
 export const searchItems = (items, query) => {
   const term = normalizeArabic(query)
   if (!term) return items
-  return items.filter((item) => haystackFor(item).includes(term))
+  const terms = variantsOf(term)
+  return items.filter((item) => {
+    const haystack = haystackFor(item)
+    return terms.some((t) => haystack.includes(t))
+  })
 }

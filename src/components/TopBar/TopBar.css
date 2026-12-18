@@ -1,0 +1,92 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: var(--top-h);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: none;
+}
+
+.topbar__name {
+  font: 700 1.22rem/1 var(--font-display);
+  color: var(--accent-soft);
+  white-space: nowrap;
+}
+
+.topbar__links {
+  display: none;
+}
+
+.topbar__status {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.topbar__status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--herb);
+  box-shadow: 0 0 0 3px rgba(154, 196, 124, 0.22);
+}
+
+.topbar__status.is-closed::before {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px rgba(232, 134, 42, 0.22);
+}
+
+.topbar__status-note {
+  display: none;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+@media (min-width: 960px) {
+  .topbar__links {
+    display: flex;
+    gap: 1.6rem;
+    margin-inline-start: 2.2rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .topbar__links a {
+    color: var(--muted);
+    padding-block: 0.3rem;
+    border-bottom: 2px solid transparent;
+    transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+  }
+
+  .topbar__links a:hover {
+    color: var(--text);
+  }
+
+  .topbar__links a.active {
+    color: var(--text);
+    border-color: var(--primary);
+  }
+
+  .topbar__status-note {
+    display: inline;
+  }
+}

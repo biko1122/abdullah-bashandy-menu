@@ -1,0 +1,55 @@
+.tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 80;
+  height: calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border);
+}
+
+.tabbar a,
+.tabbar button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.15rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  transition: color var(--fast) var(--ease);
+}
+
+.tabbar .active {
+  color: var(--text);
+}
+
+.tabbar .active .icon {
+  color: var(--primary);
+}
+
+.tabbar__badge {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: calc(50% + 6px);
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+@media (min-width: 960px) {
+  .tabbar {
+    display: none;
+  }
+}

@@ -1,88 +1,277 @@
+/* على الموبايل: مساحة تحت للبون والتابات */
 .menu-page {
-  padding-bottom: 3rem;
+  padding-bottom: calc(var(--peek-h) + 0.5rem);
 }
 
-/* ------------------------------ الترويسة ------------------------------ */
+/* ==========================================================================
+   الهيرو: الشعار والاسم والبحث
+   ========================================================================== */
 
-.menu-page__head {
-  padding-block: clamp(1.5rem, 4vw, 2.5rem) 0.5rem;
+.mhero {
+  text-align: center;
+  padding-block: 2rem 1.4rem;
 }
 
-.menu-page__kicker {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--primary);
-  margin-bottom: 0.35rem;
+.mhero__inner {
+  display: grid;
+  justify-items: center;
 }
 
-.menu-page__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 8vw, 3.4rem);
+.mhero__mark {
+  margin-bottom: 0.9rem;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+}
+
+.mhero__title {
+  font: 700 clamp(2.6rem, 11.5vw, 4.6rem)/1.08 var(--font-display);
+  color: var(--text);
+}
+
+.mhero__lead {
+  margin-top: 0.6rem;
+  color: var(--text-soft);
+  max-width: 34ch;
+}
+
+.mhero__search {
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 58px;
+  padding-inline: 1.1rem 0.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--slip);
+  color: var(--slip-soft);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.mhero__search:focus-within {
+  box-shadow: 0 0 0 3px var(--accent), 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.mhero__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--slip-ink);
   font-weight: 700;
-  line-height: 1.25;
+  font-size: 1.08rem;
 }
 
-.menu-page__sub {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-top: 0.5rem;
-  max-width: 52ch;
+.mhero__search input::placeholder {
+  color: var(--slip-soft);
+  font-weight: 400;
 }
 
-.menu-page__search {
-  margin-top: 1.25rem;
-  max-width: 520px;
+.mhero__search input::-webkit-search-cancel-button {
+  display: none;
 }
 
-.menu-page__demo {
-  margin-top: 0.9rem;
-  width: fit-content;
-  max-width: 100%;
+.mhero__search button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
 }
 
-.menu-page__demo code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
-  direction: ltr;
-  background: var(--surface-2);
-  border-radius: 4px;
-  padding: 0.05rem 0.3rem;
+.mhero__search button:hover {
+  background: rgba(43, 16, 16, 0.07);
 }
 
-/* --------------------------- الشريط اللاصق --------------------------- */
+.mhero .closed {
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 560px;
+}
 
-.menu-page__sticky {
+/* فهرس الأقسام — كمبيوتر بس (على الموبايل الشريط اللاصق بيقوم بالدور) */
+.mindex {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mhero__mark,
+  .mhero__title,
+  .mhero__lead,
+  .mhero__search {
+    animation: mhero-in 0.8s var(--ease) both;
+  }
+
+  .mhero__title {
+    animation-delay: 0.06s;
+  }
+
+  .mhero__lead {
+    animation-delay: 0.12s;
+  }
+
+  .mhero__search {
+    animation-delay: 0.18s;
+  }
+
+  @keyframes mhero-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+/* ==========================================================================
+   شريط الأقسام اللاصق
+   ========================================================================== */
+
+.mchips {
   position: sticky;
-  top: 59px;
-  z-index: 80;
-  background: color-mix(in srgb, var(--background) 96%, transparent);
-  backdrop-filter: blur(8px);
+  top: var(--top-h);
+  z-index: 50;
+  background: var(--bg-deep);
   border-bottom: 1px solid var(--border);
-  margin-top: 0.75rem;
+  scroll-margin-top: var(--top-h);
 }
 
-/* ------------------------------ المحتوى ------------------------------ */
-
-.menu-page__body {
-  padding-bottom: 5.5rem;
+.mchips__row {
+  display: flex;
+  gap: 1.35rem;
+  height: 52px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.menu-page__results {
-  padding-block: 1.75rem;
+.mchips__row {
+  /* آخر الشريط بيبهت — بيقول إن فيه أقسام تانية لو لفّيت */
+  -webkit-mask: linear-gradient(to right, transparent, #000 2.5rem);
+  mask: linear-gradient(to right, transparent, #000 2.5rem);
+  padding-inline: 0.2rem 2rem;
 }
 
-.menu-page__results-count {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
+.mchips__row::-webkit-scrollbar {
+  display: none;
+}
+
+.mchips__row button {
+  flex: none;
+  padding-top: 3px;
+  font-weight: 700;
+  font-size: 0.93rem;
   color: var(--muted);
-  margin-bottom: 1.1rem;
-  padding-bottom: 0.7rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 3px solid transparent;
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
 }
 
-@media (min-width: 900px) {
-  .menu-page__body {
-    padding-bottom: 2rem;
+.mchips__row button:hover {
+  color: var(--text);
+}
+
+.mchips__row button[aria-current] {
+  color: var(--accent-soft);
+  border-color: var(--primary);
+}
+
+/* ==========================================================================
+   المنيو
+   ========================================================================== */
+
+.mresults {
+  padding-top: 1.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.msection {
+  padding-top: 2rem;
+  scroll-margin-top: calc(var(--top-h) + 60px);
+}
+
+.msection__title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.35rem;
+  font: 700 clamp(1.6rem, 5.5vw, 2.1rem)/1.25 var(--font-display);
+  color: var(--primary);
+}
+
+.msection__title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ==========================================================================
+   كمبيوتر
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  .menu-page {
+    padding-bottom: 0;
+  }
+
+  .mhero {
+    padding-block: 3rem 2.2rem;
+  }
+
+  .mindex {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 2rem;
+    width: 100%;
+    margin-top: 2.2rem;
+    border-top: 1px solid var(--border);
+    text-align: start;
+  }
+
+  .mindex a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: color var(--fast) var(--ease);
+  }
+
+  .mindex a:hover {
+    color: var(--accent-soft);
+  }
+
+  .mindex a::after {
+    content: '';
+    order: 1;
+    flex: 1;
+    border-bottom: 2px dotted var(--dots);
+    transform: translateY(-0.3em);
+  }
+
+  .mindex small {
+    order: 2;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .mlayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .msection__lines {
+    columns: 2;
+    column-gap: 2.4rem;
+  }
+
+  .msection__lines > li {
+    break-inside: avoid;
   }
 }

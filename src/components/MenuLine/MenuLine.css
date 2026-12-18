@@ -1,0 +1,140 @@
+.mline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 58px;
+  padding: 0.35rem 0.4rem;
+  margin-inline: -0.4rem;
+  border-radius: 10px;
+  transition: background var(--fast) var(--ease);
+}
+
+.mline:hover {
+  background: rgba(217, 169, 78, 0.06);
+}
+
+/* ---------- الاسم …… السعر — سطر واحد بيلف ---------- */
+
+.mline__label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.28em;
+  text-align: start;
+  font-weight: 700;
+  font-size: 1.04rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.mline__label:hover .mline__word {
+  color: var(--accent-soft);
+}
+
+.mline__word {
+  transition: color var(--fast) var(--ease);
+}
+
+/* النقط بتكبر وتملا آخر سطر من بعد آخر كلمة لحد السعر */
+.mline__tail {
+  flex: 1 0 4.6rem;
+  display: flex;
+  align-items: baseline;
+}
+
+.mline__dots {
+  flex: 1 0 1.2rem;
+  align-self: baseline;
+  height: 0;
+  margin-inline: 0.2em;
+  border-bottom: 2px dotted var(--dots);
+  transform: translateY(-0.28em);
+}
+
+.mline__price {
+  flex: none;
+  font-weight: 800;
+  font-size: 1.14rem;
+  color: var(--accent-soft);
+  white-space: nowrap;
+}
+
+.mline__price small {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-inline-start: 0.2rem;
+}
+
+.mline__desc {
+  flex-basis: 100%;
+  font-weight: 400;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* ---------- الزرار ---------- */
+
+.mline__add,
+.mline__qty {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+.mline__add {
+  border: 1.5px solid var(--accent);
+  color: var(--accent-soft);
+}
+
+.mline__add:hover {
+  background: var(--accent);
+  color: var(--slip-ink);
+}
+
+.mline__add:active,
+.mline__qty:active {
+  transform: scale(0.92);
+}
+
+.mline__qty {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.mline__tag {
+  flex: none;
+  min-width: 44px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+}
+
+.mline.is-off .mline__label {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mline.is-bumped {
+    animation: mline-bump 0.6s var(--ease);
+  }
+
+  @keyframes mline-bump {
+    25% {
+      background: rgba(232, 134, 42, 0.2);
+    }
+  }
+}

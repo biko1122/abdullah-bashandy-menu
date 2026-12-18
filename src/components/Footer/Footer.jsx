@@ -1,48 +1,43 @@
 import { Link } from 'react-router-dom'
-import { BrandMark } from '../Ornaments/Ornaments'
+import Icon from '../Icon/Icon'
 import { restaurant } from '../../data/restaurant'
-import { PRICES_ARE_DEMO } from '../../data/menu'
 import './Footer.css'
 
-/** فوتر بسيط — اسم، سطر، مكان، وحقوق. مفيش أكتر من كده. */
+/** فوتر صغير: العنوان والمواعيد والتليفون، ولينكات. */
 export default function Footer() {
-  const year = new Date().getFullYear()
+  const { location, contact } = restaurant
 
   return (
     <footer className="footer">
-      <div className="ornament" aria-hidden="true" />
-
       <div className="shell footer__inner">
-        <div className="footer__brand">
-          <BrandMark size={44} />
-          <p className="footer__name">{restaurant.name}</p>
-          <p className="footer__tagline">{restaurant.tagline}</p>
-        </div>
+        <ul className="footer__facts">
+          <li>
+            <Icon name="pin" size={20} />
+            {location.address}، {location.district} — {location.area}
+          </li>
+          <li>
+            <Icon name="clock" size={20} />
+            الطلب من 6 الصبح لحد 1 بالليل · توصيل بس · كاش عند الاستلام
+          </li>
+          <li>
+            <Icon name="phone" size={20} />
+            <a href={contact.phone.href} className="num">
+              {contact.phone.value}
+            </a>
+          </li>
+        </ul>
 
-        <nav className="footer__links" aria-label="روابط سريعة">
-          <Link to="/">الرئيسية</Link>
-          <Link to="/menu">المنيو</Link>
-          <a href={restaurant.location.mapsUrl} target="_blank" rel="noreferrer noopener">
+        <nav className="footer__links" aria-label="روابط">
+          <Link to="/orders">طلباتي</Link>
+          <a href={location.mapsUrl} target="_blank" rel="noreferrer noopener">
             الاتجاهات
           </a>
           <Link to="/complaint">شكوى</Link>
         </nav>
 
-        <p className="footer__place">
-          {restaurant.location.district} — {restaurant.location.city}
-          <br />
-          <span>{restaurant.location.address}</span>
-        </p>
-      </div>
-
-      <div className="shell footer__bottom">
-        <p>
-          © <span className="num">{year}</span> {restaurant.name}
-        </p>
-        <p className="footer__note">
-          الطلب من الموقع متاح من <span className="num">6</span> الصبح لحد{' '}
-          <span className="num">1</span> بعد نص الليل — توصيل بس، والدفع كاش عند الاستلام.
-          {PRICES_ARE_DEMO ? ' الأسعار المعروضة مبدئية.' : ''}
+        <p className="footer__copy">
+          © <span className="num">{new Date().getFullYear()}</span> {restaurant.name} ·{' '}
+          {restaurant.microCopy.noBranches}
         </p>
       </div>
     </footer>

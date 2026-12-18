@@ -1,0 +1,250 @@
+/* ==========================================================================
+   البون — موبايل: شريط تحت بيطلع لفوق · كمبيوتر: لازق جنب المنيو
+   ========================================================================== */
+
+.slip {
+  position: fixed;
+  inset-inline: 0.6rem;
+  bottom: calc(var(--tab-h) + env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  max-height: var(--peek-h);
+  background: var(--slip);
+  color: var(--slip-ink);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  transition: max-height 0.45s var(--ease);
+}
+
+.slip.is-open {
+  max-height: min(76svh, 640px);
+}
+
+.slip-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(12, 2, 2, 0.55);
+  animation: slip-fade var(--normal) var(--ease) both;
+}
+
+@keyframes slip-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.slip .torn {
+  display: none;
+}
+
+/* ---------- الشريط اللي بيبان ---------- */
+
+.slip__peek {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: var(--peek-h);
+  padding-inline: 1.15rem;
+  text-align: start;
+}
+
+.slip__grip {
+  position: absolute;
+  top: 7px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 38px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--slip-rule);
+}
+
+.slip__peek b {
+  font: 700 1.2rem/1 var(--font-display);
+}
+
+.slip__count {
+  color: var(--slip-soft);
+  font-size: 0.9rem;
+}
+
+.slip__peek-total {
+  margin-inline-start: auto;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* ---------- جسم البون ---------- */
+
+.slip__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1.15rem 1.2rem;
+}
+
+.slip__meta {
+  font-size: 0.8rem;
+  color: var(--slip-soft);
+  padding-block: 0.2rem 0.7rem;
+  border-bottom: 2px dashed var(--slip-rule);
+}
+
+.slip__empty {
+  padding: 1.4rem 0;
+  text-align: center;
+  color: var(--slip-soft);
+}
+
+.slip__lines {
+  padding-block: 0.5rem;
+}
+
+.slip__lines li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.slip__stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--slip-rule);
+  border-radius: var(--radius-pill);
+}
+
+.slip__stepper button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background var(--fast) var(--ease);
+}
+
+.slip__stepper button:hover {
+  background: rgba(43, 16, 16, 0.08);
+}
+
+.slip__stepper span {
+  min-width: 1.2rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.slip__name {
+  display: grid;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.slip__name small {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--slip-soft);
+}
+
+.slip__name .slip__note {
+  color: var(--primary-deep);
+  font-weight: 700;
+}
+
+.slip__sum {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.slip__totals {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 0.7rem;
+  border-top: 2px dashed var(--slip-rule);
+  font-size: 0.9rem;
+}
+
+.slip__totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.slip__totals dd {
+  color: var(--slip-soft);
+}
+
+.slip__grand {
+  margin-top: 0.2rem;
+  font: 700 1.35rem/1.35 var(--font-display);
+}
+
+.slip__grand dd {
+  color: var(--slip-ink);
+}
+
+.slip__send {
+  margin-top: 1rem;
+}
+
+.slip__closed {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--slip-soft);
+}
+
+/* ==========================================================================
+   كمبيوتر
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  .slip-backdrop {
+    display: none;
+  }
+
+  .slip {
+    position: sticky;
+    inset: auto;
+    /* لازق تحت شريط الأقسام وهو نازل مع المنيو (inset لازم يتكتب قبل top) */
+    top: calc(var(--top-h) + 68px);
+    z-index: 1;
+    max-height: none;
+    margin-top: 1.6rem;
+    border-radius: 4px 4px 0 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
+  }
+
+  .slip__peek,
+  .slip__body {
+    background: var(--slip);
+  }
+
+  .slip__peek {
+    border-radius: 4px 4px 0 0;
+    cursor: default;
+    padding-top: 0.4rem;
+  }
+
+  .slip__grip,
+  .slip__peek-total {
+    display: none;
+  }
+
+  .slip__body {
+    max-height: calc(100svh - var(--top-h) - 250px);
+  }
+
+  .slip .torn {
+    display: block;
+  }
+}

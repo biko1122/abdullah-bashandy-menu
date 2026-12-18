@@ -26,14 +26,17 @@ const STORAGE_KEY = 'bashandy.selection.v1'
 const SelectionContext = createContext(null)
 
 /* --------------------------- مفتاح السطر --------------------------------
- * نفس الصنف بنفس الاختيارات = سطر واحد بتزيد كميته.
- * نفس الصنف باختيارات مختلفة = سطر منفصل (فول حار غير فول عادي).
+ * نفس الصنف بنفس الاختيارات ونفس الملاحظة = سطر واحد بتزيد كميته.
+ * اختيارات أو ملاحظة مختلفة = سطر منفصل (فول من غير شطة غير فول عادي).
  * ---------------------------------------------------------------------- */
-const buildLineKey = (itemId, choiceIds = {}) => {
+const cleanNote = (note) => (typeof note === 'string' ? note.trim().slice(0, 120) : '')
+
+const buildLineKey = (itemId, choiceIds = {}, note = '') => {
   const parts = Object.keys(choiceIds)
     .sort()
     .map((groupId) => `${groupId}:${choiceIds[groupId]}`)
-  return parts.length ? `${itemId}__${parts.join('_')}` : itemId
+  const base = parts.length ? `${itemId}__${parts.join('_')}` : itemId
+  return note ? `${base}__note:${note}` : base
 }
 
 /* ------------------------------ التخزين -------------------------------- */
@@ -47,9 +50,10 @@ const readStoredLines = () => {
     return parsed
       .filter((line) => line && typeof line.itemId === 'string')
       .map((line) => ({
-        key: line.key || buildLineKey(line.itemId, line.choiceIds),
+        key: line.key || buildLineKey(line.itemId, line.choiceIds, cleanNote(line.note)),
         itemId: line.itemId,
         choiceIds: line.choiceIds && typeof line.choiceIds === 'object' ? line.choiceIds : {},
+        note: cleanNote(line.note),
         quantity: Math.max(1, Math.min(99, Number(line.quantity) || 1)),
       }))
   } catch {
@@ -62,8 +66,8 @@ const readStoredLines = () => {
 const reducer = (lines, action) => {
   switch (action.type) {
     case 'add': {
-      const { itemId, choiceIds, quantity } = action
-      const key = buildLineKey(itemId, choiceIds)
+      const { itemId, choiceIds, quantity, note } = action
+      const key = buildLineKey(itemId, choiceIds, note)
       const existing = lines.find((line) => line.key === key)
       if (existing) {
         return lines.map((line) =>
@@ -72,7 +76,7 @@ const reducer = (lines, action) => {
             : line
         )
       }
-      return [...lines, { key, itemId, choiceIds, quantity }]
+      return [...lines, { key, itemId, choiceIds, quantity, note }]
     }
 
     case 'increase':
@@ -178,12 +182,13 @@ export function SelectionProvider({ children }) {
 
   /* -------------------------- العمليات -------------------------------- */
 
-  const addItem = useCallback((item, { quantity = 1, choiceIds = {} } = {}) => {
+  const addItem = useCallback((item, { quantity = 1, choiceIds = {}, note = '' } = {}) => {
     if (!item || item.available === false) return
     dispatch({
       type: 'add',
       itemId: item.id,
       choiceIds,
+      note: cleanNote(note),
       quantity: Math.max(1, Math.min(99, quantity)),
     })
   }, [])

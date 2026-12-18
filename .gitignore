@@ -6,3 +6,7 @@ dist
 # متغيرات البيئة المحلية
 .env.local
 .env*.local
+
+# أدوات التجربة والمراجعة
+.playwright-cli/
+.impeccable/review/

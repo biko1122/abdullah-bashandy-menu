@@ -40,7 +40,7 @@ export default function Complaint() {
 
     const cleanPhone = phone.replace(/\s/g, '')
     if (!cleanPhone) found.phone = 'اكتب رقم تليفونك'
-    else if (!PHONE_RE.test(cleanPhone)) found.phone = 'الرقم لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015'
+    else if (!PHONE_RE.test(cleanPhone)) found.phone = 'الرقم لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015'
 
     const cleanMessage = message.trim()
     if (!cleanMessage) found.message = 'قولنا إيه اللي حصل'
@@ -92,7 +92,6 @@ export default function Complaint() {
   if (ticket !== null) {
     return (
       <div className="complaint">
-        <div className="ornament" aria-hidden="true" />
 
         <div className="shell complaint__inner">
           <div className="complaint__done">
@@ -112,7 +111,7 @@ export default function Complaint() {
             </p>
 
             <div className="complaint__done-actions">
-              <Link to="/menu" className="btn">
+              <Link to="/" className="btn">
                 ارجع للمنيو
               </Link>
               <button
@@ -140,14 +139,12 @@ export default function Complaint() {
 
   return (
     <div className="complaint">
-      <div className="ornament" aria-hidden="true" />
 
       <div className="shell complaint__inner">
         <header className="complaint__head">
-          <p className="complaint__kicker">صندوق الشكاوي</p>
           <h1 className="complaint__title">قولنا إيه اللي مضايقك</h1>
           <p className="complaint__sub">
-            المحل شغال من ١٩٤٨ وبيتعلّم من كل ملاحظة. الشكوى بتوصل لإدارة المحل
+            المحل شغال من 1948 وبيتعلّم من كل ملاحظة. الشكوى بتوصل لإدارة المحل
             على طول — مش لموظف.
           </p>
         </header>

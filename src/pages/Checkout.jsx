@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowIcon } from '../components/Ornaments/Ornaments'
+import Icon from '../components/Icon/Icon'
+import { saveOrder } from '../utils/orderHistory'
 import { useSelection } from '../context/SelectionContext'
 import { formatPrice } from '../utils/currency'
 import { MIN_ORDER_TOTAL, calculateTotals } from '../data/ordering'
 import { createOrder, ApiError } from '../utils/api'
 import ClosedNotice, { useOrderingOpen } from '../components/ClosedNotice/ClosedNotice'
+import { restaurant } from '../data/restaurant'
+import { displayName } from '../utils/words'
 import './Checkout.css'
 
 /**
@@ -52,6 +55,10 @@ export default function Checkout() {
   const [serverError, setServerError] = useState(null)
   const [placed, setPlaced] = useState(null)
 
+  useEffect(() => {
+    document.title = `تأكيد الطلب — ${restaurant.name}`
+  }, [])
+
   const totals = useMemo(() => calculateTotals(subtotal, 'DELIVERY'), [subtotal])
   const belowMinimum = MIN_ORDER_TOTAL > 0 && subtotal < MIN_ORDER_TOTAL
   /* بنستقبل طلبات دلوقتي؟ السيرفر بيرفض برضه لو الوقت غلط —
@@ -88,10 +95,13 @@ export default function Checkout() {
           sku: line.itemId,
           quantity: line.quantity,
           choices: line.choiceIds ?? {},
+          note: line.note || null,
         })),
       })
 
+      saveOrder(order, lines)
       setPlaced(order)
+      window.scrollTo({ top: 0, behavior: 'auto' })
       clearSelection()
     } catch (error) {
       setServerError(
@@ -106,48 +116,34 @@ export default function Checkout() {
 
   if (placed) {
     return (
-      <div className="checkout-done">
-        <div className="shell checkout-done__inner">
-          <div className="checkout-done__mark" aria-hidden="true">
-            <svg viewBox="0 0 52 52" width="56" height="56" fill="none">
-              <circle cx="26" cy="26" r="24" stroke="currentColor" strokeWidth="2" opacity="0.3" />
-              <path
-                d="M15 26.5 22.5 34 37 19"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+      <div className="checkout shell checkout--done">
+        <div className="cslip">
+          <div className="paper cslip__paper checkout-done">
+            <span className="checkout-done__mark" aria-hidden="true">
+              <Icon name="check" size={30} strokeWidth={2.4} />
+            </span>
+            <h1 className="checkout-done__title">طلبك وصلنا</h1>
+            <p className="checkout-done__number">
+              رقم الطلب <b className="num" dir="ltr">#{placed.orderNumber}</b>
+            </p>
+            <p className="checkout-done__text">
+              هنكلّمك على <span className="num">{phone}</span> نأكّد الطلب، وبعدها نجهّزه ونبعته
+              لحد عندك.
+            </p>
+            <p className="checkout-done__total">
+              الإجمالي <b className="num">{formatPrice(placed.total)}</b>
+              {!placed.deliveryFee ? <small>+ التوصيل بيأكده معاك المطعم</small> : null}
+            </p>
+            <div className="checkout-done__actions">
+              <Link to="/orders" className="btn btn--ink">
+                طلباتي
+              </Link>
+              <Link to="/" className="checkout-done__back">
+                ارجع للمنيو
+              </Link>
+            </div>
           </div>
-
-          <h1 className="checkout-done__title">طلبك وصلنا</h1>
-
-          <p className="checkout-done__number">
-            رقم الطلب <span className="num">#{placed.orderNumber}</span>
-          </p>
-
-          <p className="checkout-done__text">
-            هنكلّمك على <span className="num">{phone}</span> نأكّد الطلب، وبعدها نجهّزه
-            ونبعته لحد عندك.
-          </p>
-
-          <p className="checkout-done__total">
-            الإجمالي <span className="num">{formatPrice(placed.total)}</span>
-            {!placed.deliveryFee ? (
-              <span className="checkout-done__fee-note">+ رسوم التوصيل بيأكدها معاك المطعم</span>
-            ) : null}
-          </p>
-
-          <div className="checkout-done__actions">
-            <Link to="/menu" className="btn">
-              اطلب تاني
-              <ArrowIcon />
-            </Link>
-            <Link to="/" className="btn btn--ghost">
-              الرئيسية
-            </Link>
-          </div>
+          <div className="torn" aria-hidden="true" />
         </div>
       </div>
     )
@@ -162,9 +158,8 @@ export default function Checkout() {
           <div className="empty-state">
             <h1 className="empty-state__title">مفيش حاجة في طلبك لسه</h1>
             <p className="empty-state__text">افتح المنيو واختار اللي نفسك فيه.</p>
-            <Link to="/menu" className="btn">
-              شوف المنيو
-              <ArrowIcon />
+            <Link to="/" className="btn">
+              افتح المنيو
             </Link>
           </div>
         </div>
@@ -176,25 +171,23 @@ export default function Checkout() {
 
   return (
     <div className="checkout">
-      <div className="ornament" aria-hidden="true" />
-
       <div className="shell checkout__inner">
         <header className="checkout__head">
           <button type="button" className="checkout__back" onClick={() => navigate(-1)}>
-            <span aria-hidden="true">→</span> رجوع
+            <Icon name="back" size={20} />
+            رجوع للمنيو
           </button>
           <h1 className="checkout__title">تأكيد الطلب</h1>
-          <span className="checkout__type-badge">🛵 توصيل</span>
         </header>
 
         <form className="checkout__form" onSubmit={handleSubmit} noValidate>
-          <ClosedNotice />
-          {/* ------------------ 1. بياناتك ------------------ */}
-          <section className="cbox">
-            <h2 className="cbox__title">
-              <span className="cbox__step num">1</span>
-              بياناتك
-            </h2>
+          <div className="checkout__closed">
+            <ClosedNotice />
+          </div>
+
+          {/* ------------------ بياناتك ------------------ */}
+          <section className="cbox paper">
+            <h2 className="cbox__title">بياناتك</h2>
 
             <div className="cfield">
               <label htmlFor="name">الاسم</label>
@@ -271,21 +264,21 @@ export default function Checkout() {
             </div>
           </section>
 
-          {/* ------------------ 2. المراجعة ------------------ */}
-          <section className="cbox">
-            <h2 className="cbox__title">
-              <span className="cbox__step num">2</span>
-              راجع طلبك
-            </h2>
+          {/* ------------------ البون ------------------ */}
+          <div className="checkout__side">
+          <div className="cslip">
+          <section className="cbox paper cslip__paper">
+            <h2 className="cbox__title">طلبك</h2>
 
             <ul className="creview">
               {lines.map((line) => (
                 <li className="creview__line" key={line.key}>
                   <div className="creview__info">
-                    <p className="creview__name">{line.item.name}</p>
+                    <p className="creview__name">{displayName(line.item.name)}</p>
                     {line.choiceSummary ? (
                       <p className="creview__choices">{line.choiceSummary}</p>
                     ) : null}
+                    {line.note ? <p className="creview__note">«{line.note}»</p> : null}
                     <p className="creview__unit num">
                       {line.quantity} × {formatPrice(line.unitPrice)}
                     </p>
@@ -327,6 +320,9 @@ export default function Checkout() {
               </p>
             ) : null}
           </section>
+          <div className="torn" aria-hidden="true" />
+          </div>
+
 
           {/* ------------------ الأخطاء والإرسال ------------------ */}
 
@@ -358,6 +354,7 @@ export default function Checkout() {
           <p className="checkout__note">
             الدفع كاش عند الاستلام. هنكلّمك نأكّد الطلب قبل ما نجهّزه.
           </p>
+          </div>
         </form>
       </div>
     </div>
