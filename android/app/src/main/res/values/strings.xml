@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">بشندي</string>
+    <string name="title_activity_main">بشندي</string>
+    <string name="package_name">food.bashandyrestaurant.app</string>
+    <string name="custom_url_scheme">food.bashandyrestaurant.app</string>
+</resources>

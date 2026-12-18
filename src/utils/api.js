@@ -127,6 +127,13 @@ export const fetchOrder = (id) => request(`/api/orders/${id}`)
 export const fetchTracking = (token, { signal } = {}) =>
   request(`/api/orders/track/${encodeURIComponent(token)}`, { signal })
 
+/** الأبلكيشن بيربط الموبايل بالطلب عشان توصله إشعارات حالته */
+export const subscribePush = (trackingToken, token) =>
+  request(`/api/orders/track/${encodeURIComponent(trackingToken)}/push`, {
+    method: 'POST',
+    body: { token, platform: 'android' },
+  })
+
 /* ------------------------------ الشكاوي ------------------------------ */
 
 /**

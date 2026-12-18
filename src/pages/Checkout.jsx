@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Icon from '../components/Icon/Icon'
 import { saveOrder } from '../utils/orderHistory'
+import { subscribeOrderPush } from '../native/push'
 import { forgetAddress, readProfile, rememberCustomer } from '../utils/customerProfile'
 import { useSelection } from '../context/SelectionContext'
 import { formatPrice } from '../utils/currency'
@@ -115,6 +116,8 @@ export default function Checkout() {
 
       saveOrder(order, lines)
       if (remember) rememberCustomer({ name, phone, address })
+      /* جوه الأبلكيشن بس: إشعارات بحالة الطلب (في الخلفية) */
+      subscribeOrderPush(order.trackingToken)
       setPlaced(order)
       window.scrollTo({ top: 0, behavior: 'auto' })
       clearSelection()

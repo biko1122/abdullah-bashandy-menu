@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import MenuLine from '../components/MenuLine/MenuLine'
 import Slip from '../components/Slip/Slip'
+import AppBanner from '../components/AppBanner/AppBanner'
 import ItemModal from '../components/ItemModal/ItemModal'
 import ClosedNotice from '../components/ClosedNotice/ClosedNotice'
 import Icon from '../components/Icon/Icon'
@@ -111,6 +112,7 @@ export default function Menu() {
 
   return (
     <div className="menu-page">
+      <AppBanner />
       <section className="mhero">
         <div className="shell mhero__inner">
           <BrandMark size={92} className="mhero__mark" />

@@ -60,6 +60,16 @@ export const restaurant = {
   /* --- المواعيد --- (الطلب أونلاين — نفس src/utils/hours.js) */
   hours: { text: 'كل يوم من 6 الصبح لحد 1 بالليل', isPlaceholder: false },
 
+  /* --- أبلكيشن الموبايل ---
+     apkUrl      → ملف الأبلكيشن على الموقع نفسه (public/downloads) — للتحميل المباشر
+     playStoreUrl → لينك Google Play أول ما الأبلكيشن ينزل عليه
+     طول ما الاتنين null، صفحة /app بتقول «قريب» ومفيش بانر. */
+  app: {
+    apkUrl: null,
+    playStoreUrl: null,
+    androidOnly: true,
+  },
+
   /* --- تفاصيل صغيرة بتظهر في الهيرو والفوتر --- */
   microCopy: {
     heroKicker: 'من قلب البلد',

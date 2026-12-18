@@ -1,0 +1,63 @@
+.appbanner {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.5rem 0.55rem var(--gutter);
+  padding-inline-start: var(--gutter);
+  background: var(--slip);
+  color: var(--slip-ink);
+  border-bottom: 1px solid var(--slip-rule);
+}
+
+.appbanner__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--bg-deep);
+}
+
+.appbanner__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.35;
+}
+
+.appbanner__text b {
+  font-size: 0.95rem;
+}
+
+.appbanner__text small {
+  font-size: 0.8rem;
+  color: var(--slip-soft);
+}
+
+.appbanner__go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding-inline: 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--background);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.appbanner__close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--slip-soft);
+}
+
+.appbanner__close:hover {
+  background: rgba(43, 16, 16, 0.07);
+}

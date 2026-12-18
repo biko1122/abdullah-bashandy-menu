@@ -10,7 +10,9 @@ import OrderTrack from './pages/OrderTrack'
 import Shop from './pages/Shop'
 import Complaint from './pages/Complaint'
 import Privacy from './pages/Privacy'
+import AppDownload from './pages/AppDownload'
 import { useUI } from './context/UIContext'
+import NativeBridge from './native/NativeBridge'
 import './App.css'
 
 /**
@@ -45,6 +47,7 @@ export default function App() {
       </a>
 
       <ScrollManager />
+      <NativeBridge />
       <TopBar />
 
       <main id="main">
@@ -57,6 +60,7 @@ export default function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/complaint" element={<Complaint />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/app" element={<AppDownload />} />
           {/* أي رابط تاني بيرجع للمنيو */}
           <Route path="*" element={<Menu />} />
         </Routes>

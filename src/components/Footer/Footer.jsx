@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Icon from '../Icon/Icon'
 import { restaurant } from '../../data/restaurant'
+import { isNativeApp } from '../../utils/platform'
 import './Footer.css'
 
 /** فوتر صغير: العنوان والمواعيد والتليفون، ولينكات. */
@@ -34,6 +35,7 @@ export default function Footer() {
           </a>
           <Link to="/complaint">شكوى</Link>
           <Link to="/privacy">الخصوصية</Link>
+          {!isNativeApp() ? <Link to="/app">الأبلكيشن</Link> : null}
         </nav>
 
         <p className="footer__copy">
