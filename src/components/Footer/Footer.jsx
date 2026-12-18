@@ -33,6 +33,7 @@ export default function Footer() {
             الاتجاهات
           </a>
           <Link to="/complaint">شكوى</Link>
+          <Link to="/privacy">الخصوصية</Link>
         </nav>
 
         <p className="footer__copy">

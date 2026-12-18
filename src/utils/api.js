@@ -120,6 +120,13 @@ export const createOrder = (payload) =>
 
 export const fetchOrder = (id) => request(`/api/orders/${id}`)
 
+/**
+ * متابعة الأوردر بالكود السري اللي رجع مع الأوردر — مفتوحة من غير حساب.
+ * بترجّع الحالة والأصناف والمندوب (بعد الخروج بس)، من غير تليفون ولا عنوان.
+ */
+export const fetchTracking = (token, { signal } = {}) =>
+  request(`/api/orders/track/${encodeURIComponent(token)}`, { signal })
+
 /* ------------------------------ الشكاوي ------------------------------ */
 
 /**

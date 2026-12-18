@@ -1,0 +1,247 @@
+.track {
+  max-width: calc(560px + 2 * var(--gutter));
+  padding-block: 1.6rem 1rem;
+}
+
+.track__loading {
+  padding: 3rem 0 1rem;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+.track__number {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ---------- الحالة ---------- */
+
+.track__status {
+  margin-top: 0.2rem;
+}
+
+.track__status h1 {
+  font: 700 clamp(2.2rem, 9vw, 3rem)/1.15 var(--font-display);
+  color: var(--text);
+}
+
+.track__status p {
+  margin-top: 0.2rem;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.track__status.is-cancelled h1 {
+  color: var(--primary);
+}
+
+/* ---------- المندوب ---------- */
+
+.track__rider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.3rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--slip);
+  color: var(--slip-ink);
+  box-shadow: var(--shadow);
+  transition: transform var(--fast) var(--ease);
+}
+
+.track__rider:active {
+  transform: scale(0.98);
+}
+
+.track__rider-icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--accent-soft);
+}
+
+.track__rider b {
+  display: block;
+  font-size: 1.08rem;
+}
+
+.track__rider small {
+  color: var(--slip-soft);
+}
+
+.track__rider-call {
+  margin-inline-start: auto;
+  font-weight: 800;
+  color: var(--primary-deep);
+}
+
+/* ---------- الخطوات ---------- */
+
+.track__steps {
+  display: grid;
+  margin-top: 1.6rem;
+}
+
+.track__steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 54px;
+  color: var(--muted);
+}
+
+/* الخط اللي بيوصل النقط ببعض */
+.track__steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 38px;
+  height: calc(100% - 22px);
+  border-inline-start: 2px dotted var(--dots);
+}
+
+.track__dot {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+}
+
+.track__step-title {
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+
+.track__step-time {
+  margin-inline-start: auto;
+  font-size: 0.88rem;
+}
+
+.track__steps .is-done {
+  color: var(--text-soft);
+}
+
+.track__steps .is-done .track__dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--slip-ink);
+}
+
+.track__steps .is-now {
+  color: var(--text);
+}
+
+.track__steps .is-now .track__dot {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 0 5px rgba(232, 134, 42, 0.25);
+}
+
+.track__steps .is-now .track__step-title {
+  color: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track__steps .is-now .track__dot {
+    animation: track-pulse 1.8s var(--ease) infinite;
+  }
+
+  @keyframes track-pulse {
+    50% {
+      box-shadow: 0 0 0 9px rgba(232, 134, 42, 0.08);
+    }
+  }
+}
+
+/* ---------- البون ---------- */
+
+.track__slip {
+  margin-top: 1.6rem;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.4));
+}
+
+.track__paper {
+  padding: 1.1rem 1.2rem 1rem;
+  border-radius: 4px 4px 0 0;
+}
+
+.track__items {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.track__items li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.track__items small {
+  font-weight: 400;
+  color: var(--slip-soft);
+}
+
+.track__items .track__note {
+  display: block;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+
+.track__order-note {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--slip-soft);
+}
+
+.track__total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 2px dashed var(--slip-rule);
+  font: 700 1.3rem/1.3 var(--font-display);
+}
+
+.track__fee {
+  font-size: 0.82rem;
+  color: var(--slip-soft);
+}
+
+/* ---------- تحت ---------- */
+
+.track__meta {
+  min-height: 1.4em;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.track__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.track__link {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}

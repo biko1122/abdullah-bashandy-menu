@@ -6,8 +6,10 @@ import Footer from './components/Footer/Footer'
 import Menu from './pages/Menu'
 import Checkout from './pages/Checkout'
 import Orders from './pages/Orders'
+import OrderTrack from './pages/OrderTrack'
 import Shop from './pages/Shop'
 import Complaint from './pages/Complaint'
+import Privacy from './pages/Privacy'
 import { useUI } from './context/UIContext'
 import './App.css'
 
@@ -51,8 +53,10 @@ export default function App() {
           <Route path="/menu" element={<Menu />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/orders" element={<Orders />} />
+          <Route path="/orders/:code" element={<OrderTrack />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/complaint" element={<Complaint />} />
+          <Route path="/privacy" element={<Privacy />} />
           {/* أي رابط تاني بيرجع للمنيو */}
           <Route path="*" element={<Menu />} />
         </Routes>

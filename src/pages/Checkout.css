@@ -258,3 +258,96 @@
     padding: 1.4rem 1.4rem 1.5rem;
   }
 }
+
+/* ==========================================================================
+   العناوين المحفوظة + «احفظ بياناتي»
+   ========================================================================== */
+
+.caddr {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.caddr legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.caddr__row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1.5px solid var(--slip-rule);
+  border-radius: var(--radius);
+  background: #fff;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.caddr__row.is-on {
+  border-color: var(--background);
+  background: #fff8ef;
+}
+
+.caddr__option {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* الراديو جوه .cfield — لازم نلغي ستايل حقول الكتابة (العرض الكامل والارتفاع) */
+.cfield .caddr__option input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  accent-color: var(--background);
+}
+
+.caddr__remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--slip-soft);
+}
+
+.caddr__remove:hover {
+  background: rgba(43, 16, 16, 0.07);
+  color: var(--slip-ink);
+}
+
+.cremember {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.cremember input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  accent-color: var(--background);
+}

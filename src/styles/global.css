@@ -288,6 +288,8 @@ html {
 .paper {
   background: var(--slip);
   color: var(--slip-ink);
+  /* الراديو والـ checkbox جوه الورقة يترسموا فاتحين مش غامقين */
+  color-scheme: light;
 }
 
 /* حافة الورقة المقطوعة — تتحط تحت أي ورقة */

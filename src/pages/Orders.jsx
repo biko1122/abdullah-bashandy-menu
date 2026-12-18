@@ -89,6 +89,12 @@ export default function Orders() {
                   ))}
                 </ul>
 
+                {order.trackingToken ? (
+                  <Link to={`/orders/${order.trackingToken}`} className="order-slip__track">
+                    تابع حالة الطلب
+                  </Link>
+                ) : null}
+
                 <div className="order-slip__foot">
                   <span>
                     الإجمالي <b className="num">{formatPrice(order.total)}</b>

@@ -25,6 +25,8 @@ export const saveOrder = (order, lines) => {
   const entry = {
     id: order.id ?? order.orderNumber,
     orderNumber: order.orderNumber,
+    /* كود المتابعة السري — بيه نسأل السيرفر عن حالة الأوردر */
+    trackingToken: order.trackingToken ?? null,
     createdAt: new Date().toISOString(),
     total: order.total,
     lines: lines.map((line) => ({

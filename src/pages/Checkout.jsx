@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Icon from '../components/Icon/Icon'
 import { saveOrder } from '../utils/orderHistory'
+import { forgetAddress, readProfile, rememberCustomer } from '../utils/customerProfile'
 import { useSelection } from '../context/SelectionContext'
 import { formatPrice } from '../utils/currency'
 import { MIN_ORDER_TOTAL, calculateTotals } from '../data/ordering'
@@ -45,10 +46,23 @@ export default function Checkout() {
   const { lines, total: subtotal, isEmpty, clearSelection } = useSelection()
   const navigate = useNavigate()
 
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [address, setAddress] = useState('')
+  /* البيانات المحفوظة من آخر طلب على الجهاز ده — بتملا الفورم لوحدها */
+  const [profile] = useState(readProfile)
+  const [savedAddresses, setSavedAddresses] = useState(profile.addresses)
+  const [name, setName] = useState(profile.name)
+  const [phone, setPhone] = useState(profile.phone)
+  /* العنوان: واحد من المحفوظين (رقمه في القايمة) أو 'new' = عنوان جديد */
+  const [addressChoice, setAddressChoice] = useState(profile.addresses.length ? 0 : 'new')
+  const [newAddress, setNewAddress] = useState('')
+  const address = addressChoice === 'new' ? newAddress : savedAddresses[addressChoice] ?? ''
+  const [remember, setRemember] = useState(true)
   const [note, setNote] = useState('')
+
+  const removeSaved = (index) => {
+    const next = forgetAddress(savedAddresses[index]).addresses
+    setSavedAddresses(next)
+    setAddressChoice(next.length ? 0 : 'new')
+  }
 
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
@@ -100,6 +114,7 @@ export default function Checkout() {
       })
 
       saveOrder(order, lines)
+      if (remember) rememberCustomer({ name, phone, address })
       setPlaced(order)
       window.scrollTo({ top: 0, behavior: 'auto' })
       clearSelection()
@@ -135,9 +150,15 @@ export default function Checkout() {
               {!placed.deliveryFee ? <small>+ التوصيل بيأكده معاك المطعم</small> : null}
             </p>
             <div className="checkout-done__actions">
-              <Link to="/orders" className="btn btn--ink">
-                طلباتي
-              </Link>
+              {placed.trackingToken ? (
+                <Link to={`/orders/${placed.trackingToken}`} className="btn btn--ink">
+                  تابع طلبك
+                </Link>
+              ) : (
+                <Link to="/orders" className="btn btn--ink">
+                  طلباتي
+                </Link>
+              )}
               <Link to="/" className="checkout-done__back">
                 ارجع للمنيو
               </Link>
@@ -232,20 +253,65 @@ export default function Checkout() {
             </div>
 
             <div className="cfield">
-              <label htmlFor="address">عنوان التوصيل</label>
-              <textarea
-                id="address"
-                data-field="address"
-                rows={3}
-                value={address}
-                autoComplete="street-address"
-                placeholder="الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة"
-                aria-invalid={Boolean(errors.address)}
-                onChange={(e) => {
-                  setAddress(e.target.value)
-                  setErrors((x) => ({ ...x, address: undefined }))
-                }}
-              />
+              {savedAddresses.length ? (
+                <fieldset className="caddr">
+                  <legend>عنوان التوصيل</legend>
+                  {savedAddresses.map((saved, index) => (
+                    <div key={saved} className={`caddr__row ${addressChoice === index ? 'is-on' : ''}`}>
+                      <label className="caddr__option">
+                        <input
+                          type="radio"
+                          name="address-choice"
+                          checked={addressChoice === index}
+                          onChange={() => {
+                            setAddressChoice(index)
+                            setErrors((x) => ({ ...x, address: undefined }))
+                          }}
+                        />
+                        <span>{saved}</span>
+                      </label>
+                      <button
+                        type="button"
+                        className="caddr__remove"
+                        onClick={() => removeSaved(index)}
+                        aria-label={`امسح العنوان: ${saved}`}
+                      >
+                        <Icon name="close" size={16} />
+                      </button>
+                    </div>
+                  ))}
+                  <div className={`caddr__row ${addressChoice === 'new' ? 'is-on' : ''}`}>
+                    <label className="caddr__option">
+                      <input
+                        type="radio"
+                        name="address-choice"
+                        checked={addressChoice === 'new'}
+                        onChange={() => setAddressChoice('new')}
+                      />
+                      <span>عنوان تاني</span>
+                    </label>
+                  </div>
+                </fieldset>
+              ) : (
+                <label htmlFor="address">عنوان التوصيل</label>
+              )}
+
+              {addressChoice === 'new' ? (
+                <textarea
+                  id="address"
+                  data-field="address"
+                  rows={3}
+                  value={newAddress}
+                  autoComplete="street-address"
+                  placeholder="الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة"
+                  aria-label={savedAddresses.length ? 'العنوان الجديد' : undefined}
+                  aria-invalid={Boolean(errors.address)}
+                  onChange={(e) => {
+                    setNewAddress(e.target.value)
+                    setErrors((x) => ({ ...x, address: undefined }))
+                  }}
+                />
+              ) : null}
               {errors.address ? <p className="cerr">{errors.address}</p> : null}
             </div>
 
@@ -262,6 +328,15 @@ export default function Checkout() {
                 onChange={(e) => setNote(e.target.value)}
               />
             </div>
+
+            <label className="cremember">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+              />
+              <span>احفظ اسمي وتليفوني وعنواني على الجهاز ده للطلب الجاي</span>
+            </label>
           </section>
 
           {/* ------------------ البون ------------------ */}
