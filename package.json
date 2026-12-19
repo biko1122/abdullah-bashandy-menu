@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "app:sync": "vite build && cap sync android",
+    "app:sync": "vite build && node -e \"require('fs').rmSync('dist/downloads',{recursive:true,force:true})\" && cap sync android",
     "app:open": "cap open android"
   },
   "dependencies": {
