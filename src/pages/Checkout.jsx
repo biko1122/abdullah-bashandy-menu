@@ -4,7 +4,12 @@ import Icon from '../components/Icon/Icon'
 import { saveOrder } from '../utils/orderHistory'
 import { subscribeOrderPush } from '../native/push'
 import { isAndroidBrowser } from '../utils/platform'
-import { forgetAddress, readProfile, rememberCustomer } from '../utils/customerProfile'
+import {
+  forgetAddress,
+  formatSavedAddress,
+  readProfile,
+  rememberCustomer,
+} from '../utils/customerProfile'
 import { useSelection } from '../context/SelectionContext'
 import { formatPrice } from '../utils/currency'
 import { MIN_ORDER_TOTAL, calculateTotals } from '../data/ordering'
@@ -24,7 +29,7 @@ import './Checkout.css'
 /** الموبايل المصري: 11 رقم بيبدأ بـ 010/011/012/015 */
 const PHONE_PATTERN = /^01[0125]\d{8}$/
 
-const validate = ({ name, phone, address }) => {
+const validate = ({ name, phone, area, address }) => {
   const errors = {}
 
   if (!name.trim()) errors.name = 'اكتب اسمك'
@@ -34,6 +39,9 @@ const validate = ({ name, phone, address }) => {
   if (!digits) errors.phone = 'اكتب رقم تليفونك'
   else if (!PHONE_PATTERN.test(digits))
     errors.phone = 'الرقم لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015'
+
+  if (!area.trim()) errors.area = 'اكتب المنطقة (مثلاً: المنيرة، السيدة زينب)'
+  else if (area.trim().length < 3) errors.area = 'اكتب اسم المنطقة كامل'
 
   if (!address.trim()) errors.address = 'اكتب عنوانك عشان نعرف نوصّلك'
   else if (address.trim().length < 10)
@@ -55,8 +63,16 @@ export default function Checkout() {
   const [phone, setPhone] = useState(profile.phone)
   /* العنوان: واحد من المحفوظين (رقمه في القايمة) أو 'new' = عنوان جديد */
   const [addressChoice, setAddressChoice] = useState(profile.addresses.length ? 0 : 'new')
+  const [newArea, setNewArea] = useState('')
   const [newAddress, setNewAddress] = useState('')
-  const address = addressChoice === 'new' ? newAddress : savedAddresses[addressChoice] ?? ''
+  /* عنوان محفوظ من قبل خانة المنطقة: بنطلب المنطقة بس ونسيب التفاصيل زي ما هي */
+  const [missingArea, setMissingArea] = useState('')
+  const savedChoice = addressChoice === 'new' ? null : savedAddresses[addressChoice] ?? null
+  const needsArea = addressChoice === 'new' || !savedChoice?.area
+  const area = addressChoice === 'new' ? newArea : savedChoice?.area || missingArea
+  const address = addressChoice === 'new' ? newAddress : savedChoice?.address ?? ''
+  const areaValue = addressChoice === 'new' ? newArea : missingArea
+  const setAreaValue = addressChoice === 'new' ? setNewArea : setMissingArea
   const [remember, setRemember] = useState(true)
   const [note, setNote] = useState('')
 
@@ -89,7 +105,7 @@ export default function Checkout() {
 
     if (!orderingOpen) return
 
-    const found = validate({ name, phone, address })
+    const found = validate({ name, phone, area, address })
     setErrors(found)
     if (Object.keys(found).length > 0) {
       document.querySelector(`[data-field="${Object.keys(found)[0]}"]`)?.focus()
@@ -104,6 +120,7 @@ export default function Checkout() {
         customer: {
           name: name.trim(),
           phone: phone.replace(/\D/g, ''),
+          area: area.trim(),
           address: address.trim(),
         },
         note: note.trim() || null,
@@ -116,7 +133,7 @@ export default function Checkout() {
       })
 
       saveOrder(order, lines)
-      if (remember) rememberCustomer({ name, phone, address })
+      if (remember) rememberCustomer({ name, phone, area, address })
       /* جوه الأبلكيشن بس: إشعارات بحالة الطلب (في الخلفية) */
       subscribeOrderPush(order.trackingToken)
       setPlaced(order)
@@ -266,7 +283,10 @@ export default function Checkout() {
                 <fieldset className="caddr">
                   <legend>عنوان التوصيل</legend>
                   {savedAddresses.map((saved, index) => (
-                    <div key={saved} className={`caddr__row ${addressChoice === index ? 'is-on' : ''}`}>
+                    <div
+                      key={formatSavedAddress(saved)}
+                      className={`caddr__row ${addressChoice === index ? 'is-on' : ''}`}
+                    >
                       <label className="caddr__option">
                         <input
                           type="radio"
@@ -274,16 +294,19 @@ export default function Checkout() {
                           checked={addressChoice === index}
                           onChange={() => {
                             setAddressChoice(index)
-                            setErrors((x) => ({ ...x, address: undefined }))
+                            setErrors((x) => ({ ...x, area: undefined, address: undefined }))
                           }}
                         />
-                        <span>{saved}</span>
+                        <span>
+                          {saved.area ? <b className="caddr__area">{saved.area}</b> : null}
+                          {saved.address}
+                        </span>
                       </label>
                       <button
                         type="button"
                         className="caddr__remove"
                         onClick={() => removeSaved(index)}
-                        aria-label={`امسح العنوان: ${saved}`}
+                        aria-label={`امسح العنوان: ${formatSavedAddress(saved)}`}
                       >
                         <Icon name="close" size={16} />
                       </button>
@@ -301,9 +324,36 @@ export default function Checkout() {
                     </label>
                   </div>
                 </fieldset>
-              ) : (
-                <label htmlFor="address">عنوان التوصيل</label>
-              )}
+              ) : null}
+
+              {needsArea ? (
+                <div className="carea">
+                  <label htmlFor="area">
+                    {addressChoice === 'new' ? 'المنطقة' : 'العنوان ده في منطقة إيه؟'}
+                  </label>
+                  <input
+                    id="area"
+                    data-field="area"
+                    type="text"
+                    value={areaValue}
+                    maxLength={60}
+                    autoComplete="address-level3"
+                    placeholder="اكتب منطقتك — مثلاً: المنيرة"
+                    aria-invalid={Boolean(errors.area)}
+                    onChange={(e) => {
+                      setAreaValue(e.target.value)
+                      setErrors((x) => ({ ...x, area: undefined }))
+                    }}
+                  />
+                  {errors.area ? <p className="cerr">{errors.area}</p> : null}
+                </div>
+              ) : null}
+
+              {addressChoice === 'new' ? (
+                <label htmlFor="address" className="carea__next">
+                  العنوان بالتفصيل
+                </label>
+              ) : null}
 
               {addressChoice === 'new' ? (
                 <textarea
@@ -313,7 +363,6 @@ export default function Checkout() {
                   value={newAddress}
                   autoComplete="street-address"
                   placeholder="الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة"
-                  aria-label={savedAddresses.length ? 'العنوان الجديد' : undefined}
                   aria-invalid={Boolean(errors.address)}
                   onChange={(e) => {
                     setNewAddress(e.target.value)

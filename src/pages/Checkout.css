@@ -361,3 +361,26 @@
   color: var(--primary-deep);
   text-align: center;
 }
+
+/* ---------- المنطقة (قبل العنوان) ---------- */
+
+.carea {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.carea__next {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.caddr__area {
+  display: block;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+
+.caddr__option span {
+  min-width: 0;
+}
