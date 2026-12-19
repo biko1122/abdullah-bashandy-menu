@@ -351,3 +351,13 @@
   margin-top: 0.15rem;
   accent-color: var(--background);
 }
+
+.checkout-done__app {
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1.5px dashed var(--slip-rule);
+  font-weight: 700;
+  color: var(--primary-deep);
+  text-align: center;
+}

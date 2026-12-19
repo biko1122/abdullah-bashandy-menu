@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icon/Icon'
 import { BrandMark } from '../components/Ornaments/Ornaments'
 import { restaurant } from '../data/restaurant'
-import { isIOSBrowser } from '../utils/platform'
+import { isAndroidBrowser, isIOSBrowser } from '../utils/platform'
+import qrImage from '../assets/qr-app.svg'
 import './AppDownload.css'
 
 const PERKS = [
@@ -16,6 +17,8 @@ const PERKS = [
 export default function AppDownload() {
   const { apkUrl, playStoreUrl } = restaurant.app
   const iPhone = isIOSBrowser()
+  /* فاتح من كمبيوتر؟ الأسهل يصوّر الكود بموبايله بدل ما ينزّل ملف أندرويد على الكمبيوتر */
+  const computer = !iPhone && !isAndroidBrowser()
   const ready = Boolean(apkUrl || playStoreUrl)
 
   useEffect(() => {
@@ -38,6 +41,16 @@ export default function AppDownload() {
         <p className="appdl__soon">
           الأبلكيشن على أندرويد بس دلوقتي. من الآيفون اطلب من الموقع عادي — كل حاجة شغالة.
         </p>
+      ) : computer ? (
+        <div className="appdl__qr">
+          <img src={qrImage} alt="كود QR لصفحة تحميل الأبلكيشن" width="200" height="200" />
+          <p>صوّر الكود بكاميرا موبايلك الأندرويد وهيفتحلك التحميل.</p>
+          {apkUrl ? (
+            <a className="appdl__qr-direct" href={apkUrl} download>
+              أو نزّل الملف هنا وانقله للموبايل
+            </a>
+          ) : null}
+        </div>
       ) : (
         <div className="appdl__actions">
           {playStoreUrl ? (

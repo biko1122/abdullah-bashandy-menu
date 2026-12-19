@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import Icon from '../components/Icon/Icon'
 import { saveOrder } from '../utils/orderHistory'
 import { subscribeOrderPush } from '../native/push'
+import { isAndroidBrowser } from '../utils/platform'
 import { forgetAddress, readProfile, rememberCustomer } from '../utils/customerProfile'
 import { useSelection } from '../context/SelectionContext'
 import { formatPrice } from '../utils/currency'
@@ -165,6 +166,11 @@ export default function Checkout() {
               <Link to="/" className="checkout-done__back">
                 ارجع للمنيو
               </Link>
+              {isAndroidBrowser() && restaurant.app.apkUrl ? (
+                <Link to="/app" className="checkout-done__app">
+                  عايز إشعار بكل خطوة في طلبك؟ نزّل أبلكيشن بشندي
+                </Link>
+              ) : null}
             </div>
           </div>
           <div className="torn" aria-hidden="true" />

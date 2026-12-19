@@ -65,7 +65,7 @@ export const restaurant = {
      playStoreUrl → لينك Google Play أول ما الأبلكيشن ينزل عليه
      طول ما الاتنين null، صفحة /app بتقول «قريب» ومفيش بانر. */
   app: {
-    apkUrl: null,
+    apkUrl: '/downloads/bashandy.apk',
     playStoreUrl: null,
     androidOnly: true,
   },

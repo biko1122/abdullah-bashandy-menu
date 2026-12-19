@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@700&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <!-- لفّة زخرفية (S بتنتهي بحلزونة وورقة) — بتتكرر وتتعكس -->
+  <g id="scroll" fill="none" stroke="#d4b48a" stroke-width="5" stroke-linecap="round">
+    <path d="M0,0 C30,-46 92,-58 128,-24 C150,-3 140,30 112,30 C92,30 86,8 100,0 C110,-6 122,2 118,12"/>
+    <path d="M18,-24 C10,-44 22,-64 42,-68" />
+    <path d="M60,-48 C70,-70 98,-80 118,-70" stroke-width="3.5"/>
+    <path d="M128,-24 C150,-40 170,-34 176,-16" stroke-width="3.5"/>
+    <path d="M42,-68 c-6,-14 6,-26 16,-18 c8,6 2,18 -6,16" fill="#d4b48a" stroke="none"/>
+  </g>
+  <!-- زهرة الدمشقي الصغيرة في النص -->
+  <g id="damask" fill="#d4b48a">
+    <path d="M0,-62 C10,-44 22,-30 14,-12 C10,-2 4,4 0,12 C-4,4 -10,-2 -14,-12 C-22,-30 -10,-44 0,-62 Z"/>
+    <path d="M0,12 C18,0 40,2 46,18 C36,14 22,18 14,28 C10,22 4,16 0,12 Z"/>
+    <path d="M0,12 C-18,0 -40,2 -46,18 C-36,14 -22,18 -14,28 C-10,22 -4,16 0,12 Z"/>
+    <path d="M0,22 C8,30 8,42 0,52 C-8,42 -8,30 0,22 Z"/>
+    <circle cx="0" cy="-74" r="6"/>
+    <path d="M-30,-30 C-40,-48 -30,-60 -18,-58 C-24,-48 -24,-40 -18,-30 Z"/>
+    <path d="M30,-30 C40,-48 30,-60 18,-58 C24,-48 24,-40 18,-30 Z"/>
+  </g>
+  <!-- خطوط ريشة أفقية بتخرج من الدمشقي -->
+  <g id="swash" fill="none" stroke="#d4b48a" stroke-linecap="round">
+    <path d="M24,8 C70,-18 120,-14 150,6" stroke-width="4"/>
+    <path d="M30,18 C80,0 128,4 156,22" stroke-width="3"/>
+    <path d="M150,6 c12,8 10,22 -2,22 c-8,0 -10,-8 -4,-12" stroke-width="3.5"/>
+    <path d="M40,-2 C70,-30 104,-34 124,-22" stroke-width="2.5"/>
+  </g>
+  <path id="arcTop" d="M 112,722 A 400 400 0 0 1 912,722"/>
+  <path id="arcBottom" d="M 112,338 A 400 400 0 0 0 912,338"/>
+</defs>
+
+<!-- القرص الأسود -->
+<circle cx="512" cy="512" r="508" fill="#1b1b1c"/>
+
+<!-- الإطار الخارجي: خطين وبينهم كسرات زي الأصل -->
+<g fill="none" stroke="#d4b48a">
+  <circle cx="512" cy="512" r="494" stroke-width="7"/>
+  <circle cx="512" cy="512" r="470" stroke-width="3"/>
+  <circle cx="512" cy="512" r="452" stroke-width="2.5"/>
+</g>
+<g stroke="#d4b48a" stroke-width="5" stroke-linecap="square">
+  <g id="key"><path d="M512,18 v24 M496,18 v24 M528,18 v24" /></g>
+  <use href="#key" transform="rotate(45 512 512)"/><use href="#key" transform="rotate(90 512 512)"/>
+  <use href="#key" transform="rotate(135 512 512)"/><use href="#key" transform="rotate(180 512 512)"/>
+  <use href="#key" transform="rotate(225 512 512)"/><use href="#key" transform="rotate(270 512 512)"/>
+  <use href="#key" transform="rotate(315 512 512)"/>
+</g>
+
+<!-- الزخرفة اللي فوق -->
+<use href="#damask" transform="translate(512 176) scale(1.15)"/>
+<use href="#scroll" transform="translate(470 196) scale(-1 1) scale(0.9)"/>
+<use href="#scroll" transform="translate(554 196) scale(0.9)"/>
+<!-- اللفّات الجانبية -->
+<use href="#scroll" transform="translate(298 262) rotate(160) scale(1.05)"/>
+<use href="#scroll" transform="translate(726 262) scale(-1 1) rotate(160) scale(1.05)"/>
+
+<!-- RESTAURANT -->
+<text font-family="Cinzel" font-weight="700" font-size="44" fill="#f2ece4" letter-spacing="8">
+  <textPath href="#arcTop" startOffset="50%" text-anchor="middle">RESTAURANT</textPath>
+</text>
+<path d="M 322,402 A 720 720 0 0 1 702,402" fill="none" stroke="#d4b48a" stroke-width="3.5"/>
+<circle cx="300" cy="398" r="9" fill="#f2ece4"/><circle cx="724" cy="398" r="9" fill="#f2ece4"/>
+
+<!-- دمشقي وريش فوق الشريط -->
+<use href="#damask" transform="translate(512 400) scale(0.3)"/>
+<use href="#swash" transform="translate(512 404) scale(0.5)"/>
+<use href="#swash" transform="translate(512 404) scale(-0.5 0.5)"/>
+
+<!-- الشريط والاسم -->
+<g stroke="#d4b48a" stroke-width="6" stroke-linecap="round">
+  <line x1="118" y1="420" x2="906" y2="420"/>
+  <line x1="118" y1="604" x2="906" y2="604"/>
+</g>
+<g fill="#d4b48a">
+  <path d="M100,420 l18,-12 18,12 -18,12z"/><path d="M924,420 l-18,-12 -18,12 18,12z"/>
+  <path d="M100,604 l18,-12 18,12 -18,12z"/><path d="M924,604 l-18,-12 -18,12 18,12z"/>
+  <rect x="146" y="406" width="6" height="28" rx="2"/><rect x="872" y="406" width="6" height="28" rx="2"/>
+  <rect x="146" y="590" width="6" height="28" rx="2"/><rect x="872" y="590" width="6" height="28" rx="2"/>
+</g>
+<text x="512" y="556" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="124" fill="#f2ece4" direction="rtl">عبدالله بشندي</text>
+
+<!-- تحت: نفس فوق معكوس -->
+<use href="#damask" transform="translate(512 624) scale(0.3 -0.3)"/>
+<use href="#swash" transform="translate(512 620) scale(0.5 -0.5)"/>
+<use href="#swash" transform="translate(512 620) scale(-0.5 -0.5)"/>
+<path d="M 322,622 A 720 720 0 0 0 702,622" fill="none" stroke="#d4b48a" stroke-width="3.5"/>
+<circle cx="300" cy="626" r="9" fill="#f2ece4"/><circle cx="724" cy="626" r="9" fill="#f2ece4"/>
+<text font-family="Cinzel" font-weight="700" font-size="44" fill="#f2ece4" letter-spacing="8">
+  <textPath href="#arcBottom" startOffset="50%" text-anchor="middle">SINCE 1948</textPath>
+</text>
+<use href="#scroll" transform="translate(298 762) scale(1 -1) rotate(160) scale(1.05)"/>
+<use href="#scroll" transform="translate(726 762) scale(-1 -1) rotate(160) scale(1.05)"/>
+<use href="#damask" transform="translate(512 848) scale(1.15 -1.15)"/>
+<use href="#scroll" transform="translate(470 828) scale(-1 -1) scale(0.9)"/>
+<use href="#scroll" transform="translate(554 828) scale(1 -1) scale(0.9)"/>
+</svg>
+</body></html>

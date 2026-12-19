@@ -1,2 +1,6 @@
 /build/*
 !/build/.npmkeep
+
+# ملف Firebase — الريبو ده عام، فالملف بيفضل على الجهاز بس
+# (نسخة منه في Downloads، أو نزّله تاني من إعدادات مشروع Firebase)
+google-services.json
