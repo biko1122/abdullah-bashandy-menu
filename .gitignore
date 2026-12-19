@@ -10,3 +10,6 @@ dist
 # أدوات التجربة والمراجعة
 .playwright-cli/
 .impeccable/review/
+
+# ملفات الدعاية والدليل — بتتطبع وتتبعت، مش جزء من الموقع
+marketing/
