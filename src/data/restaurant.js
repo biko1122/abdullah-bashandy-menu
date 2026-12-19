@@ -37,8 +37,9 @@ export const restaurant = {
      note  → سطر صغير جنب البيان (اختياري) */
   contact: {
     phone: {
-      value: '27922867',
-      href: 'tel:27922867',
+      /* أرضي القاهرة — لازم الـ 02 في الأول وإلا الموبايل مبيعرفش يتصل */
+      value: '02 27922867',
+      href: 'tel:+20227922867',
       note: null,
       isPlaceholder: false,
     },

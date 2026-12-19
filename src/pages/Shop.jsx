@@ -45,7 +45,7 @@ export default function Shop() {
             التليفون
           </dt>
           <dd>
-            <a href={contact.phone.href} className="num">
+            <a href={contact.phone.href} className="num" dir="ltr">
               {contact.phone.value}
             </a>
           </dd>

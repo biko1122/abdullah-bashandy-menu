@@ -22,7 +22,7 @@ export default function Footer() {
           </li>
           <li>
             <Icon name="phone" size={20} />
-            <a href={contact.phone.href} className="num">
+            <a href={contact.phone.href} className="num" dir="ltr">
               {contact.phone.value}
             </a>
           </li>

@@ -54,7 +54,7 @@ A Cairo shop with a printed menu people already know (since 1948 per the logo, s
 - Real menu data: src/data/menu.js and the live API.
 - Logo: src/assets/brand/logo.svg, logo-mark.svg, logo-emblem.png.
 - Photos: src/assets/images/hero/hero-main.jpg, atmosphere/shopfront.jpg, categories/*.jpg.
-- Address: 31 ش الشيخ علي يوسف، المنيرة، القصر العيني، القاهرة. Phone 27922867.
+- Address: 31 ش الشيخ علي يوسف، المنيرة، القصر العيني، القاهرة. Phone 02 27922867 (Cairo landline; tel:+20227922867).
 - No testimonials, ratings or press: do not invent any.
 
 ## Product Principles

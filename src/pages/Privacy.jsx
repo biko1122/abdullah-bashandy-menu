@@ -66,7 +66,7 @@ export default function Privacy() {
       </button>
       <p>
         ولو عايز نمسح طلباتك من عندنا كمان، كلّمنا على{' '}
-        <a href={restaurant.contact.phone.href} className="num">
+        <a href={restaurant.contact.phone.href} className="num" dir="ltr">
           {restaurant.contact.phone.value}
         </a>
         .
