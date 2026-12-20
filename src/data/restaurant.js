@@ -39,7 +39,7 @@ export const restaurant = {
     phone: {
       /* أرضي القاهرة — لازم الـ 02 في الأول وإلا الموبايل مبيعرفش يتصل */
       value: '02 27922867',
-      href: 'tel:+20227922867',
+      href: 'tel:0227922867',
       note: null,
       isPlaceholder: false,
     },
