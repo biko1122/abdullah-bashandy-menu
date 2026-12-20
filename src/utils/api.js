@@ -46,7 +46,7 @@ export class ApiError extends Error {
  * طلب للـ API.
  * بيرجّع الـ data جوه الرد، وبيرمي ApiError لو حصلت مشكلة.
  */
-const request = async (path, { method = 'GET', body, signal } = {}) => {
+const request = async (path, { method = 'GET', body, signal, cache } = {}) => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
 
@@ -57,6 +57,7 @@ const request = async (path, { method = 'GET', body, signal } = {}) => {
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
+      cache,
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,
       signal: controller.signal,
@@ -96,7 +97,8 @@ const request = async (path, { method = 'GET', body, signal } = {}) => {
 
 /* من غير فلتر available — الصنف الموقوف بيظهر رمادي ("خلص النهاردة")
    بدل ما يختفي فجأة ويحيّر اللي كان بيدور عليه */
-export const fetchMenu = () => request('/api/menu')
+/* no-store: الأسعار لازم تيجي من السيرفر نفسه مش من كاش المتصفح أو الأبلكيشن */
+export const fetchMenu = () => request('/api/menu', { cache: 'no-store' })
 export const fetchProducts = (query = '') => request(`/api/products${query}`)
 
 /* ----------------------------- الأوردرات ----------------------------- */

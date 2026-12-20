@@ -11,16 +11,25 @@
  *    3. أول ما يوصل بنستبدل — الأسعار اللي الأدمن غيّرها بتظهر
  *    4. لو السيرفر مش متاح، الموقع يفضل شغال بالنسخة الثابتة
  *
+ *  التحديث: الأبلكيشن (وتاب المتصفح) ممكن يفضل مفتوح في الخلفية أيام،
+ *  فمش كفاية نجيب المنيو مرة لما يفتح. بنجيبه تاني:
+ *    - كل ما الزبون يرجع للأبلكيشن/التاب (visibilitychange + resume)
+ *    - كل ٥ دقايق طول ما هو قدامه
+ *  ومش أكتر من مرة كل ٣٠ ثانية عشان منضغطش على السيرفر.
+ *
  *  ملاحظة أمان: العرض بس هو اللي من الملف الثابت وقت الطوارئ —
  *  الحساب النهائي لأي أوردر بيتم في السيرفر من قاعدة البيانات دايمًا.
  * ==========================================================================
  */
 
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { menu as localMenu } from '../data/menu'
 import { fetchMenu } from '../utils/api'
 
 const MenuContext = createContext(null)
+
+const REFRESH_EVERY_MS = 5 * 60 * 1000
+const MIN_GAP_MS = 30 * 1000
 
 /**
  * بنحوّل شكل الـ API لنفس شكل الملف الثابت بالظبط —
@@ -64,25 +73,48 @@ export function MenuProvider({ children }) {
   /* هل اللي معروض جاي من السيرفر فعلًا؟ */
   const [isLive, setIsLive] = useState(false)
 
+  const lastFetch = useRef(0)
+
   useEffect(() => {
     let cancelled = false
 
-    fetchMenu()
-      .then((categories) => {
-        if (cancelled) return
-        const items = transformApiMenu(categories)
-        /* حماية: لو السيرفر رجّع حاجة فاضية أو مكسورة، منستبدلش */
-        if (items.length > 0) {
-          setMenu(items)
-          setIsLive(true)
-        }
-      })
-      .catch(() => {
-        /* السيرفر مش متاح — بنكمل بالثابت وخلاص */
-      })
+    const load = () => {
+      const now = Date.now()
+      if (now - lastFetch.current < MIN_GAP_MS) return
+      lastFetch.current = now
+      fetchMenu()
+        .then((categories) => {
+          if (cancelled) return
+          const items = transformApiMenu(categories)
+          /* حماية: لو السيرفر رجّع حاجة فاضية أو مكسورة، منستبدلش */
+          if (items.length > 0) {
+            setMenu(items)
+            setIsLive(true)
+          }
+        })
+        .catch(() => {
+          /* السيرفر مش متاح — بنكمل باللي معروض وخلاص */
+          lastFetch.current = 0
+        })
+    }
+
+    load()
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') load()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    /* Capacitor بيبعت resume على document لما الأبلكيشن يرجع من الخلفية */
+    document.addEventListener('resume', load)
+    window.addEventListener('focus', onVisible)
+    const timer = window.setInterval(onVisible, REFRESH_EVERY_MS)
 
     return () => {
       cancelled = true
+      document.removeEventListener('visibilitychange', onVisible)
+      document.removeEventListener('resume', load)
+      window.removeEventListener('focus', onVisible)
+      window.clearInterval(timer)
     }
   }, [])
 
