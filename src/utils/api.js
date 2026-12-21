@@ -153,3 +153,16 @@ export const createComplaint = (payload) =>
 export const checkHealth = () => request('/api/health')
 
 export const API_BASE_URL = BASE_URL
+
+/* ---------------- إشعارات الموقع (آيفون من الشاشة الرئيسية) ---------------- */
+
+/** المفتاح العام — null لو الإشعارات مقفولة في السيرفر */
+export const fetchWebPushKey = () =>
+  request('/api/orders/push/web-key').then((data) => data?.key ?? null)
+
+/** اشتراك المتصفح بيتبعت JSON كامل في خانة token */
+export const subscribeWebPush = (trackingToken, subscription) =>
+  request(`/api/orders/track/${encodeURIComponent(trackingToken)}/push`, {
+    method: 'POST',
+    body: { token: JSON.stringify(subscription), platform: 'web' },
+  })

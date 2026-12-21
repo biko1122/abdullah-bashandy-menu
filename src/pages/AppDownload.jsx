@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icon/Icon'
 import { BrandMark } from '../components/Ornaments/Ornaments'
 import { restaurant } from '../data/restaurant'
-import { isAndroidBrowser, isIOSBrowser } from '../utils/platform'
+import { isAndroidBrowser, isInstalledWebApp, isIOSBrowser } from '../utils/platform'
 import qrImage from '../assets/qr-app.svg'
 import './AppDownload.css'
 
@@ -38,13 +38,50 @@ export default function AppDownload() {
       {!ready ? (
         <p className="appdl__soon">الأبلكيشن بيتجهّز وهينزل هنا قريب. لحد ما ينزل اطلب من الموقع عادي.</p>
       ) : iPhone ? (
-        <p className="appdl__soon">
-          الأبلكيشن على أندرويد بس دلوقتي. من الآيفون اطلب من الموقع عادي — كل حاجة شغالة.
-        </p>
+        isInstalledWebApp() ? (
+          <p className="appdl__installed">
+            <Icon name="check" size={20} strokeWidth={2.6} />
+            إنت فاتح بشندي من الشاشة الرئيسية — كده تمام
+          </p>
+        ) : (
+          <section className="appdl__ios" aria-labelledby="appdl-ios">
+            <h2 id="appdl-ios">ضيف بشندي على شاشة الآيفون</h2>
+            <ol>
+              <li>
+                <span className="appdl__step-icon" aria-hidden="true">
+                  <Icon name="share" size={22} />
+                </span>
+                <span>
+                  دوس زرار <b>المشاركة</b> تحت في سفاري
+                </span>
+              </li>
+              <li>
+                <span className="appdl__step-icon" aria-hidden="true">
+                  <Icon name="plusSquare" size={22} />
+                </span>
+                <span>
+                  انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين <b>«إضافة»</b>
+                </span>
+              </li>
+              <li>
+                <span className="appdl__step-icon appdl__step-icon--brand" aria-hidden="true">
+                  <BrandMark size={26} />
+                </span>
+                <span>
+                  افتح <b>بشندي</b> من الأيقونة، وبعد ما تطلب دوس «ابعتلي إشعار بكل خطوة»
+                </span>
+              </li>
+            </ol>
+            <p className="appdl__ios-note">
+              لو فاتح الصفحة من فيسبوك أو واتساب، افتحها الأول في سفاري. الإشعارات محتاجة آيفون بنظام
+              iOS 16.4 أو أحدث.
+            </p>
+          </section>
+        )
       ) : computer ? (
         <div className="appdl__qr">
           <img src={qrImage} alt="كود QR لصفحة تحميل الأبلكيشن" width="200" height="200" />
-          <p>صوّر الكود بكاميرا موبايلك الأندرويد وهيفتحلك التحميل.</p>
+          <p>صوّر الكود بكاميرا موبايلك — أندرويد هيحمّل الأبلكيشن، وآيفون هيوريك تضيفه إزاي.</p>
           {apkUrl ? (
             <a className="appdl__qr-direct" href={apkUrl} download>
               أو نزّل الملف هنا وانقله للموبايل

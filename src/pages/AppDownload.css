@@ -146,3 +146,70 @@
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+
+/* ---------- آيفون: إضافة للشاشة الرئيسية ---------- */
+
+.appdl__ios {
+  width: 100%;
+  max-width: 30rem;
+  margin-top: 1.6rem;
+  padding: 1.2rem 1.2rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--slip);
+  color: var(--slip-ink);
+  text-align: right;
+  box-shadow: var(--shadow);
+}
+
+.appdl__ios h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.25rem;
+}
+
+.appdl__ios ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.appdl__ios li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.6;
+}
+
+.appdl__step-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid var(--slip-rule);
+  color: #0a84ff;
+}
+
+.appdl__step-icon--brand {
+  background: #1b1b1c;
+  border-color: #1b1b1c;
+}
+
+.appdl__ios-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.86rem;
+  color: var(--slip-soft);
+  line-height: 1.6;
+}
+
+.appdl__installed {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-soft);
+}

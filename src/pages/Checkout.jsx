@@ -4,6 +4,7 @@ import Icon from '../components/Icon/Icon'
 import { saveOrder } from '../utils/orderHistory'
 import { subscribeOrderPush } from '../native/push'
 import { isAndroidBrowser } from '../utils/platform'
+import WebPushButton from '../components/WebPushButton/WebPushButton'
 import {
   forgetAddress,
   formatSavedAddress,
@@ -171,6 +172,7 @@ export default function Checkout() {
               {!placed.deliveryFee ? <small>+ التوصيل بيأكده معاك المطعم</small> : null}
             </p>
             <div className="checkout-done__actions">
+              <WebPushButton trackingToken={placed.trackingToken} />
               {placed.trackingToken ? (
                 <Link to={`/orders/${placed.trackingToken}`} className="btn btn--ink">
                   تابع طلبك

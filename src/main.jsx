@@ -15,6 +15,10 @@ import '@fontsource/almarai/latin-400.css'
 import '@fontsource/almarai/latin-700.css'
 import '@fontsource/almarai/latin-800.css'
 import './styles/global.css'
+import { registerServiceWorker } from './web/webPush'
+
+/* الموقع بس (مش الأبلكيشن): worker للإشعارات — من غير أي كاش */
+registerServiceWorker()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -5,6 +5,7 @@ import { fetchTracking, ApiError } from '../utils/api'
 import { formatNumber, formatPrice } from '../utils/currency'
 import { displayName } from '../utils/words'
 import { restaurant } from '../data/restaurant'
+import WebPushButton from '../components/WebPushButton/WebPushButton'
 import './OrderTrack.css'
 
 /* كل قد إيه نسأل عن الحالة وإحنا مستنيين */
@@ -120,6 +121,12 @@ export default function OrderTrack() {
           </span>
           <span className="track__rider-call">كلّم المندوب</span>
         </a>
+      ) : null}
+
+      {!order.cancelled && order.status !== 'COMPLETED' ? (
+        <div className="track__push">
+          <WebPushButton trackingToken={code} />
+        </div>
       ) : null}
 
       {!order.cancelled ? (

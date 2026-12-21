@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../Icon/Icon'
 import { BrandMark } from '../Ornaments/Ornaments'
 import { restaurant } from '../../data/restaurant'
-import { isAndroidBrowser } from '../../utils/platform'
+import { isAndroidBrowser, isInstalledWebApp, isIOSBrowser } from '../../utils/platform'
 import './AppBanner.css'
 
 const DISMISS_KEY = 'bashandy.appBanner.dismissed'
@@ -23,7 +23,10 @@ export default function AppBanner() {
     }
   })
 
-  if (hidden || !(apkUrl || playStoreUrl) || !isAndroidBrowser()) return null
+  const android = isAndroidBrowser() && Boolean(apkUrl || playStoreUrl)
+  /* آيفون: مفيش ملف ينزل، بس ينفع يضيف الموقع للشاشة الرئيسية */
+  const iphone = isIOSBrowser() && !isInstalledWebApp()
+  if (hidden || !(android || iphone)) return null
 
   const dismiss = () => {
     setHidden(true)
@@ -40,11 +43,11 @@ export default function AppBanner() {
         <BrandMark size={34} />
       </span>
       <span className="appbanner__text">
-        <b>اطلب أسرع من الأبلكيشن</b>
+        <b>{iphone ? 'ضيف بشندي على شاشتك' : 'اطلب أسرع من الأبلكيشن'}</b>
         <small>وإشعار بكل خطوة في طلبك</small>
       </span>
       <Link to="/app" className="appbanner__go">
-        نزّله
+        {iphone ? 'إزاي؟' : 'نزّله'}
       </Link>
       <button type="button" className="appbanner__close" onClick={dismiss} aria-label="اقفل">
         <Icon name="close" size={18} />
