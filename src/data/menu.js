@@ -210,7 +210,7 @@ export const menu = [
   },
   {
     id: 'fs-017',
-    name: 'فول مع باذنجان',
+    name: 'فول مع بتنجان',
     description: '',
     category: 'foul',
     price: 13,
@@ -318,7 +318,7 @@ export const menu = [
   },
   {
     id: 'ff-026',
-    name: 'س فول ع فلافل ع بالانجان',
+    name: 'س فول ع فلافل ع بتنجان',
     description: '',
     category: 'foul',
     price: 20,
@@ -487,7 +487,7 @@ export const menu = [
   },
   {
     id: 'ff-011',
-    name: 'سندوتش فلافل على بالانجان مخلل',
+    name: 'سندوتش فلافل على بتنجان مخلل',
     description: '',
     category: 'falafel',
     price: 15,
@@ -499,7 +499,7 @@ export const menu = [
   },
   {
     id: 'ff-012',
-    name: 'سندوتش فلافل على بالانجان مقلي',
+    name: 'سندوتش فلافل على بتنجان مقلي',
     description: '',
     category: 'falafel',
     price: 15,
@@ -547,7 +547,7 @@ export const menu = [
   },
   {
     id: 'ff-042',
-    name: 'محشيه على بالانجان',
+    name: 'محشيه على بتنجان',
     description: '',
     category: 'falafel',
     price: 17,
@@ -739,7 +739,7 @@ export const menu = [
   },
   {
     id: 'ff-040',
-    name: 'فلافل ع بالانجان ع بيض',
+    name: 'فلافل ع بتنجان ع بيض',
     description: '',
     category: 'falafel',
     price: 25,
@@ -775,7 +775,7 @@ export const menu = [
   },
   {
     id: 'ff-025',
-    name: 'فلافل على صوابع على بالانجان',
+    name: 'فلافل على صوابع على بتنجان',
     description: '',
     category: 'falafel',
     price: 25,
@@ -799,7 +799,7 @@ export const menu = [
   },
   {
     id: 'ff-020',
-    name: 'محشيه ع بيض ع بالانجان',
+    name: 'محشيه ع بيض ع بتنجان',
     description: '',
     category: 'falafel',
     price: 25,
@@ -811,7 +811,7 @@ export const menu = [
   },
   {
     id: 'ff-018',
-    name: 'محشيه على اوملت على بالانجان',
+    name: 'محشيه على اوملت على بتنجان',
     description: '',
     category: 'falafel',
     price: 25,
@@ -956,7 +956,7 @@ export const menu = [
   },
   {
     id: 'ps-013',
-    name: 'س شيبيسي على بالانجان',
+    name: 'س شيبيسي على بتنجان',
     description: '',
     category: 'potato-sandwiches',
     price: 20,
@@ -968,7 +968,7 @@ export const menu = [
   },
   {
     id: 'ps-044',
-    name: 'سندوتش بطاطس على بالانجان',
+    name: 'سندوتش بطاطس على بتنجان',
     description: '',
     category: 'potato-sandwiches',
     price: 20,
@@ -1172,7 +1172,7 @@ export const menu = [
   },
   {
     id: 'ff-029',
-    name: 'صوابع ع بالانجان ع بيض',
+    name: 'صوابع ع بتنجان ع بيض',
     description: '',
     category: 'potato-sandwiches',
     price: 25,
@@ -1389,7 +1389,7 @@ export const menu = [
   },
   {
     id: 'ps-058',
-    name: 'سندوتش بالانجان مقلي',
+    name: 'سندوتش بتنجان مقلي',
     description: '',
     category: 'mixed-sandwiches',
     price: 10,
@@ -1497,7 +1497,7 @@ export const menu = [
   },
   {
     id: 'ps-010',
-    name: 'سندوتش بالانجان على بيض',
+    name: 'سندوتش بتنجان على بيض',
     description: '',
     category: 'mixed-sandwiches',
     price: 20,
@@ -1617,7 +1617,7 @@ export const menu = [
   },
   {
     id: 'ff-048',
-    name: 'مش ع بالانجان ع بطاطس ع بابا',
+    name: 'مش ع بتنجان ع بطاطس ع بابا',
     description: '',
     category: 'mixed-sandwiches',
     price: 30,
@@ -3133,7 +3133,7 @@ export const menu = [
   },
   {
     id: 'bx-024',
-    name: 'علبة بالانجان مخلل',
+    name: 'علبة بتنجان مخلل',
     description: '',
     category: 'boxes',
     price: 10,
@@ -3169,7 +3169,7 @@ export const menu = [
   },
   {
     id: 'bx-023',
-    name: 'علبه بالانجان مقلي',
+    name: 'علبه بتنجان مقلي',
     description: '',
     category: 'boxes',
     price: 10,
